@@ -196,11 +196,15 @@ def audit_os_defense_in_depth(r: AuditReport) -> None:
         "missing module blacklist entries",
     )
 
+    esp_conf = _read("mkosi/mkosi.repart/00-esp.conf")
     r.check(
         (ROOT / "mkosi/mkosi.repart/00-esp.conf").is_file()
-        and (ROOT / "mkosi/mkosi.repart/10-root.conf").is_file(),
-        "Deterministic mkosi.repart GPT ESP + ext4 root layout",
-        "missing mkosi/mkosi.repart/{00-esp,10-root}.conf",
+        and (ROOT / "mkosi/mkosi.repart/10-root.conf").is_file()
+        and "CopyFiles=/boot:/\n" in esp_conf
+        and "CopyFiles=/efi:/" in esp_conf
+        and "CopyFiles=/boot:/boot" not in esp_conf,
+        "Deterministic mkosi.repart GPT ESP (/boot:/ + /efi:/) & ext4 root layout",
+        "00-esp.conf must copy /boot:/ and /efi:/ to ESP root for mkosi GRUB disk boot",
     )
     r.check(
         "getent group plugdev" in postinst,

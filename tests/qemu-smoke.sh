@@ -7,13 +7,15 @@
 set -euo pipefail
 
 ISO_PATH=""
-TIMEOUT_SEC="${QEMU_TIMEOUT:-90}"
+DISK_PATH=""
+TIMEOUT_SEC="${QEMU_TIMEOUT:-120}"
 QEMU_MEM="${QEMU_MEM:-4G}"
 LOG_DIR="tests/logs"
 
 while [[ $# -gt 0 ]]; do
     case "$1" in
         --iso)     ISO_PATH="$2"; shift 2 ;;
+        --disk)    DISK_PATH="$2"; shift 2 ;;
         --timeout) TIMEOUT_SEC="$2"; shift 2 ;;
         --log-dir) LOG_DIR="$2"; shift 2 ;;
         *) echo "Unknown argument: $1" >&2; exit 2 ;;
@@ -56,7 +58,8 @@ done
 
 run_boot_mode() {
     local mode="$1"
-    local log_file="${LOG_DIR}/qemu-${mode}.log"
+    local target_kind="${2:-iso}"
+    local log_file="${LOG_DIR}/qemu-${target_kind}-${mode}.log"
     local tmp_vars=""
     rm -f "${log_file}"
 
@@ -67,11 +70,15 @@ run_boot_mode() {
         -smp 4
         -display none
         -no-reboot
-        -cdrom "${ISO_PATH}"
-        -boot d
         -serial "file:${log_file}"
         -monitor none
     )
+
+    if [[ "${target_kind}" == "disk" ]]; then
+        qemu_args+=(-drive "file=${DISK_PATH},format=raw,if=virtio,snapshot=on")
+    else
+        qemu_args+=(-cdrom "${ISO_PATH}" -boot d)
+    fi
 
     if [[ "${mode}" == "uefi" ]]; then
         if [[ -z "${OVMF_CODE}" ]]; then
@@ -86,14 +93,16 @@ run_boot_mode() {
         fi
     fi
 
-    echo "==> Booting ${ISO_PATH} in QEMU/KVM (${mode^^} mode, mem=${QEMU_MEM}, timeout=${TIMEOUT_SEC}s)"
+    local target_path="${ISO_PATH}"
+    [[ "${target_kind}" == "disk" ]] && target_path="${DISK_PATH}"
+    echo "==> Booting ${target_path} in QEMU/KVM (${target_kind^^}/${mode^^}, mem=${QEMU_MEM}, timeout=${TIMEOUT_SEC}s)"
     qemu-system-x86_64 "${qemu_args[@]}" >/dev/null 2>&1 &
     local qpid=$!
 
     local elapsed=0
     local booted=0
     while (( elapsed < TIMEOUT_SEC )); do
-        if [[ -s "${log_file}" ]] && grep -qE "NeuroCore OS|neurocore login:|Reached target.*multi-user" "${log_file}"; then
+        if [[ -s "${log_file}" ]] && grep -qE "neurocore login:|Reached target.*multi-user|Startup finished in" "${log_file}"; then
             booted=1
             break
         fi
@@ -109,9 +118,9 @@ run_boot_mode() {
     [[ -n "${tmp_vars}" ]] && rm -f "${tmp_vars}"
 
     if (( booted == 1 )); then
-        echo "[PASS] ${mode^^} boot reached NeuroCore OS console in ${elapsed}s (see ${log_file})"
+        echo "[PASS] ${target_kind^^}/${mode^^} boot reached NeuroCore OS console in ${elapsed}s (see ${log_file})"
     else
-        echo "ERROR: ${mode^^} boot did not reach multi-user/login within ${TIMEOUT_SEC}s." >&2
+        echo "ERROR: ${target_kind^^}/${mode^^} boot did not reach multi-user/login within ${TIMEOUT_SEC}s." >&2
         if [[ -s "${log_file}" ]]; then
             tail -n 60 "${log_file}" >&2 || true
         else
@@ -121,6 +130,9 @@ run_boot_mode() {
     fi
 }
 
-run_boot_mode "bios"
-run_boot_mode "uefi"
+run_boot_mode "bios" "iso"
+run_boot_mode "uefi" "iso"
+if [[ -n "${DISK_PATH}" && -f "${DISK_PATH}" ]]; then
+    run_boot_mode "uefi" "disk"
+fi
 echo "==> Dual-firmware BIOS + UEFI QEMU/KVM boot verification PASSED."

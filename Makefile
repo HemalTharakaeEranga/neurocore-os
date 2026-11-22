@@ -115,7 +115,9 @@ reuse-lint:
 	reuse lint
 
 verify:
-	./tests/qemu-smoke.sh --iso "$(OUT_DIR)/neurocore-$(VERSION)-$(PROFILE)-$(ARCH).iso"
+	./tests/qemu-smoke.sh \
+		--iso "$(OUT_DIR)/neurocore-$(VERSION)-$(PROFILE)-$(ARCH).iso" \
+		--disk "$(OUT_DIR)/neurocore-os-$(PROFILE)_$(VERSION).raw"
 
 verify-vbox:
 	./tests/vbox-smoke.sh --iso "$(OUT_DIR)/neurocore-$(VERSION)-$(PROFILE)-$(ARCH).iso" \
