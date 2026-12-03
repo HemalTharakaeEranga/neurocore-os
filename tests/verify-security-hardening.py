@@ -316,6 +316,13 @@ def audit_github_workflows(r: AuditReport) -> None:
         "Always-on Grype + Trivy + PR dependency vulnerability scanning",
         "security-audit.yml missing always-on Grype/Trivy vulnerability scan",
     )
+    codeql_shas = set(re.findall(r"github/codeql-action/[a-z-]+@([0-9a-f]{40})", sec_wf))
+    dep_cfg = _read(".github/dependabot.yml")
+    r.check(
+        len(codeql_shas) == 1 and "github/codeql-action*" in dep_cfg,
+        "CodeQL init/analyze pinned to identical SHA and grouped in Dependabot",
+        f"found CodeQL SHAs={sorted(codeql_shas)} or missing Dependabot codeql-action group",
+    )
     ci_wf = _read(".github/workflows/ci-build-test.yml")
     r.check(
         "if-no-files-found: ignore" in ci_wf,
