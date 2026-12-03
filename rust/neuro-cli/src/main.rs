@@ -3,6 +3,7 @@
 
 mod addon;
 mod check;
+mod defend;
 mod new;
 mod selftest;
 mod train;
@@ -67,6 +68,11 @@ enum Commands {
         #[arg(long)]
         no_systemd: bool,
     },
+    /// Autonomous defensive AI threat classifier, email/file malware scanner, and self-trainer
+    Defend {
+        #[command(subcommand)]
+        action: defend::DefendCommand,
+    },
 }
 
 fn main() -> Result<()> {
@@ -82,5 +88,6 @@ fn main() -> Result<()> {
         } => train::run(&target, &sched, cpu_only, &args),
         Commands::Addon { action } => addon::run(action),
         Commands::Selftest { no_systemd } => selftest::run(no_systemd),
+        Commands::Defend { action } => defend::run(action),
     }
 }

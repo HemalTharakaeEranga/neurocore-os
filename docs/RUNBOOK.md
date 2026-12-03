@@ -425,6 +425,30 @@ python3 tests/verify-sbom-licenses.py --self-test
 make security-audit
 ```
 
+### 5.1b Autonomous AI Cyber-Defense, Malware/Email Scanning & Self-Training (`neuro defend`)
+
+NeuroCore OS includes a built-in, strictly **defensive** threat detection and self-training engine (it neutralizes, blocks, and quarantines attacks locally on your boundary and **never** launches retaliatory counter-attacks against external IPs):
+
+```bash
+# 1. Classify a suspicious log, firewall drop, or AI/bot probe and get survival steps:
+neuro defend analyze "neurocore-fw-drop: SRC=203.0.113.45 masscan headlesschrome"
+
+# 2. Scan a raw .eml email for phishing lures, spoofed SPF/DKIM/DMARC & malware attachments:
+neuro defend scan-email ~/Downloads/suspicious.eml
+
+# 3. Scan a file or directory (e.g. /tmp) and isolate malware into chmod-0000 quarantine:
+neuro defend scan-file /tmp --quarantine
+
+# 4. Self-train local defensive ML weights (with anti-poisoning holdout validation):
+neuro defend train --model-out /var/lib/neurocore/defender/model-weights.json
+# Or run the Python holdout-validated trainer:
+python3 ml-stack/neuro_defender/self_train_defender.py --self-test
+
+# 5. Run an active log sweep & block repeated external attackers locally in nftables (1h TTL):
+neuro defend watch --once
+sudo nft add element inet neurocore_filter threat_blocklist_v4 { 203.0.113.45 timeout 1h }
+```
+
 Every push and Pull Request on GitHub automatically runs:
 - **Security Audit & Hardening Gate** (`Gitleaks`, 75-check hardening audit, `ShellCheck`, `Bandit`, `Ruff`, `actionlint`, `zizmor`, `cargo clippy/test/deny`, `CodeQL SAST`, `Syft + Grype + Trivy`, and `PR Dependency Review`)
 - **REUSE 3.3, Static Lint & SBOM Policy**

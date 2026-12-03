@@ -57,4 +57,4 @@ requires = ["hatchling>=1.25.0"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["neuro_selftest"]
+packages = ["neuro_selftest", "neuro_defender"]

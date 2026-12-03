@@ -134,9 +134,10 @@ def audit_os_defense_in_depth(r: AuditReport) -> None:
     nft = _read("mkosi/mkosi.extra/etc/nftables.conf")
     r.check(
         "hook input priority 0; policy drop;" in nft
-        and "hook forward priority 0; policy drop;" in nft,
-        "Default-deny nftables inbound/forward firewall",
-        "missing drop policy in etc/nftables.conf",
+        and "hook forward priority 0; policy drop;" in nft
+        and "threat_blocklist_v4" in nft,
+        "Default-deny nftables firewall with dynamic threat_blocklist_v4",
+        "missing drop policy or threat_blocklist_v4 in etc/nftables.conf",
     )
 
     sshd = _read("mkosi/mkosi.extra/etc/ssh/sshd_config.d/10-neurocore-hardening.conf")
@@ -217,6 +218,7 @@ def audit_systemd_sandboxing(r: AuditReport) -> None:
     svc_dir = ROOT / "mkosi/mkosi.extra/etc/systemd/system"
     daemons = [
         "neurocore-daemon.service",
+        "neurocore-defender.service",
         "neurocore-mlflow.service",
         "neurocore-jupyter.service",
         "neurocore-llama.service",
@@ -302,6 +304,17 @@ def audit_code_security(r: AuditReport) -> None:
         "etc/ssh/ssh_host_*" in wrap_sh,
         "ISO packaging excludes static SSH host keys",
         "wrap-iso.sh must exclude etc/ssh/ssh_host_*",
+    )
+
+    defend_rs = _read("rust/neuro-cli/src/defend.rs")
+    defender_py = _read("ml-stack/neuro_defender/self_train_defender.py")
+    r.check(
+        "MAX_SCAN_BYTES" in defend_rs
+        and "symlink_metadata" in defend_rs
+        and "never_hack_back" in defend_rs
+        and "MIN_VALIDATION_ACCURACY" in defender_py,
+        "Autonomous AI threat shield bounded, anti-poisoned & strictly defensive",
+        "missing bounds, symlink guard, anti-poisoning gate, or non-retaliation policy",
     )
 
 
@@ -394,7 +407,7 @@ def audit_manifests_and_eol(r: AuditReport) -> None:
     crlf_bad = []
     exts = {
         ".sh", ".py", ".rs", ".mojo", ".h", ".toml", ".conf", ".cfg",
-        ".service", ".slice", ".fragment", ".patch", ".plymouth", ".script",
+        ".service", ".timer", ".slice", ".fragment", ".patch", ".plymouth", ".script",
         ".yml", ".json", ".ipynb", ".chroot", ".sources",
     }
     for p in ROOT.rglob("*"):

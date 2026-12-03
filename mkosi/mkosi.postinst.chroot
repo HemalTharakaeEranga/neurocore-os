@@ -64,9 +64,12 @@ install -d -m 0750 \
     /var/lib/neurocore/mlflow/artifacts \
     /var/lib/neurocore/models \
     /var/lib/neurocore/cache \
+    /var/lib/neurocore/defender \
     /home/neuro \
     /home/neuro/workspace \
     /home/neuro/notebooks
+
+install -d -m 0700 /var/lib/neurocore/quarantine
 
 # Best-effort ownership in privileged builds; rootless mkosi defers UID 1000
 # ownership cleanly to /usr/lib/tmpfiles.d/neurocore.conf on first boot.
@@ -114,6 +117,7 @@ for unit in \
     apparmor.service \
     neurocore-ssh-keygen.service \
     neurocore-daemon.service \
+    neurocore-defender.timer \
     neurocore-mlflow.service \
     neurocore-jupyter.service \
     neurocore-llama.service \

@@ -110,6 +110,7 @@ fetch-licenses:
 security-audit:
 	python3 tests/verify-security-hardening.py
 	python3 tests/verify-sbom-licenses.py --self-test
+	python3 ml-stack/neuro_defender/self_train_defender.py --self-test
 
 reuse-lint:
 	reuse lint

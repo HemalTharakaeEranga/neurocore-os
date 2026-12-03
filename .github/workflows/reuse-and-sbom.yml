@@ -49,9 +49,11 @@ jobs:
             branding/scripts/adapt_branding.py \
             ml-stack/generate_synthetic_tabular.py \
             ml-stack/neuro_selftest/pytorch_mlflow.py \
+            ml-stack/neuro_defender/self_train_defender.py \
             tests/verify-sbom-licenses.py \
             tests/verify-security-hardening.py
           python3 tests/verify-sbom-licenses.py --self-test
+          python3 ml-stack/neuro_defender/self_train_defender.py --self-test
           python3 tests/verify-security-hardening.py
 
       - name: Validate TOML, JSON & Jupyter Manifests
