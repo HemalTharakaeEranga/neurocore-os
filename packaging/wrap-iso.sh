@@ -83,12 +83,20 @@ else
     echo "WARNING: 'syft' not installed; skipping SBOM generation." >&2
 fi
 
-# 2. Extract vmlinuz and initrd.img and enforce GRUB's 462 MiB BIOS ceiling
+# 2. Extract matched vmlinuz + initrd.img pair and enforce GRUB's 462 MiB BIOS ceiling
+KVER=""
 VMLINUZ="$(sudo find "${MNT_ROOT}/boot" "${MNT_ROOT}/usr/share/neurocore/boot" -maxdepth 1 -type f -name 'vmlinuz-*' 2>/dev/null | sort -V | tail -n 1 || true)"
-if [[ -z "${VMLINUZ}" ]]; then
+if [[ -n "${VMLINUZ}" ]]; then
+    KVER="$(basename "${VMLINUZ}")"
+    KVER="${KVER#vmlinuz-}"
+else
     VMLINUZ="$(sudo find "${MNT_ROOT}/usr/lib/modules" -maxdepth 2 -type f -name 'vmlinuz' 2>/dev/null | sort -V | tail -n 1 || true)"
+    [[ -n "${VMLINUZ}" ]] && KVER="$(basename "$(dirname "${VMLINUZ}")")"
 fi
-INITRD="$(sudo find "${MNT_ROOT}/boot" "${MNT_ROOT}/usr/share/neurocore/boot" -maxdepth 1 -type f -name 'initrd.img-*' 2>/dev/null | sort -V | tail -n 1 || true)"
+INITRD=""
+if [[ -n "${KVER}" ]]; then
+    INITRD="$(sudo find "${MNT_ROOT}/boot" "${MNT_ROOT}/usr/share/neurocore/boot" -maxdepth 1 -type f -name "initrd.img-${KVER}" 2>/dev/null | head -n 1 || true)"
+fi
 if [[ -z "${VMLINUZ}" || -z "${INITRD}" ]]; then
     echo "ERROR: vmlinuz-* or initrd.img-* missing under ${MNT_ROOT}/boot or ${MNT_ROOT}/usr/share/neurocore/boot" >&2
     sudo ls -la "${MNT_ROOT}/boot" "${MNT_ROOT}/usr/share/neurocore/boot" >&2 || true

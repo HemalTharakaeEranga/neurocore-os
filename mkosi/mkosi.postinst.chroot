@@ -90,6 +90,8 @@ if command -v update-initramfs >/dev/null 2>&1; then
     for moddir in /usr/lib/modules/*; do
         [[ -d "${moddir}" ]] || continue
         kver="$(basename "${moddir}")"
+        # Skip out-of-tree extra-only module directories that lack an installed kernel
+        [[ -d "${moddir}/kernel" || -f "/boot/vmlinuz-${kver}" || -f "${moddir}/vmlinuz" ]] || continue
         if [[ -f "/boot/initrd.img-${kver}" ]]; then
             update-initramfs -u -k "${kver}" || true
         else
