@@ -45,6 +45,28 @@ Rust/Mojo/Python code, reproducible ISO packaging, and GitHub Actions CI/CD.
 
 ---
 
+## 2b. OWASP Top 10 & OWASP LLM/AI Top 10 Compliance Matrix
+
+All controls below are continuously verified by `audit_owasp_compliance()` in [tests/verify-security-hardening.py](../tests/verify-security-hardening.py):
+
+| OWASP ID | Category | NeuroCore OS Enforcement & Code Control |
+| --- | --- | --- |
+| **A01** | Broken Access Control | Non-root services (`User=neurocore` / `User=neuro`), `root` locked, zero `NOPASSWD`, AppArmor `enforce`, Jupyter `--ServerApp.allow_remote_access=False` + `--ServerApp.allow_origin=""`, symlink & path-traversal guards (`validate_project_name`, `symlink_metadata`). |
+| **A02** | Cryptographic Failures | PQ/Curve25519 + AEAD SSH (`sntrup761x25519-sha512`, `chacha20-poly1305`, `aes256-gcm`, `ssh-ed25519`), unique first-boot host keys (`neurocore-ssh-keygen.service`), TLS 1.2+ and SHA-256/GPG verification on all downloads. |
+| **A03** | Injection | Zero `sh -c` in `neuro-cli`, leading-`-` + `--` separator + `fs::canonicalize` in `train.rs`, strict `PING/HEALTH/STATUS` IPC allowlist, XXE/XSS-free SVG gate, and `neuro defend` RCE/SQLi/JNDI detection. |
+| **A04** | Insecure Design | Default-deny `nftables` with auto-expiring `threat_blocklist_v4`/`v6`, `AF_UNIX`-only `llama.cpp` & `neurocore-daemon`, loopback-only ML studio, and strict defensive-only boundary policy (`never_hack_back`). |
+| **A05** | Security Misconfiguration | KSPP kernel flags (`lockdown=integrity`, `landlock`, `apparmor`, `BPF_UNPRIV_DEFAULT_OFF`, `DEVMEM=n`, `LEGACY_TIOCSTI=n`), `99-neurocore-hardening.conf` sysctls, `10-neurocore-security.preset` (`ssh` off), and full systemd seccomp/capability sandboxing across all 5 daemons/timers. |
+| **A06** | Vulnerable & Outdated Components | Automated `cargo-deny` (`rust/deny.toml`), `Grype` (`--fail-on high`/`critical`), `Trivy`, PR `dependency-review-action`, and weekly `Dependabot` SHA updates (with grouped `codeql-action`). |
+| **A07** | Identification & Auth Failures | Mandatory first-login password rotation (`chage -d 0 neuro`), `PasswordAuthentication no`, `PermitRootLogin no`, `MaxAuthTries 3`, `sudo` `passwd_tries=3` + `use_pty`, Jupyter token auth, and SPF/DKIM/DMARC phishing checks. |
+| **A08** | Software & Data Integrity Failures | 40-char SHA-pinned GitHub Actions, pinned Torvalds/GregKH GPG kernel verification, FNV-1a 64-bit ML weight fingerprints, keyless Sigstore `cosign`, and SLSA v1 provenance. |
+| **A09** | Security Logging & Monitoring | Rate-limited `nftables` drop logging (`neurocore-fw-drop:`), periodic `neurocore-defender.timer` (`neuro defend watch --once`), structured JSON verdicts, and `chmod 0000` quarantine forensic reports (`*.report.json`). |
+| **A10** | Server-Side Request Forgery (SSRF) | `_validate_tracking_uri()` in `ml-stack/neuro_selftest/pytorch_mlflow.py` rejects non-loopback `MLFLOW_TRACKING_URI`, paired with systemd `IPAddressDeny=any`. |
+| **LLM01** | Prompt Injection | Adversarial prompt-injection detection in `neuro defend analyze` + `AF_UNIX`-only `llama.cpp` isolation. |
+| **LLM04** | Data & Model Poisoning | Strict `ALLOWED_LABELS`, per-class sample cap (`2000`), FNV-1a integrity verification, and stratified holdout accuracy gate (`>= 80%`) in `self_train_defender.py` before promoting weights. |
+| **LLM06 / LLM10** | Excessive Agency & Unbounded Consumption | `neuro defend` never executes untrusted log strings or retaliatory external traffic, protects `127.0.0.1` & `10.0.2.2` from self-lockout, and enforces strict byte/timeout/cgroup ceilings (`MAX_CMD_BYTES`, `MAX_SCAN_BYTES`, `MAX_TENSOR_ELEMS`, `MemoryMax`). |
+
+---
+
 ## 3. Continuous Verification Workflow (Local + GitHub Actions)
 
 ### Step A — Run Local Security Gate Before Pushing

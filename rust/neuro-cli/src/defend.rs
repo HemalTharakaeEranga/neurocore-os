@@ -193,10 +193,7 @@ pub fn run(cmd: DefendCommand) -> Result<()> {
                 for item in &results {
                     println!(
                         "  [{}] {} (risk={}/100, entropy={:.2}b)",
-                        item.verdict,
-                        item.path,
-                        item.risk_score,
-                        item.entropy_bits
+                        item.verdict, item.path, item.risk_score, item.entropy_bits
                     );
                     for ind in &item.indicators {
                         println!("    - {}", ind);
@@ -209,9 +206,8 @@ pub fn run(cmd: DefendCommand) -> Result<()> {
             Ok(())
         }
         DefendCommand::Train { dataset, model_out } => {
-            let out_path = model_out.unwrap_or_else(|| {
-                PathBuf::from(DEFAULT_DEFENDER_DIR).join("model-weights.json")
-            });
+            let out_path = model_out
+                .unwrap_or_else(|| PathBuf::from(DEFAULT_DEFENDER_DIR).join("model-weights.json"));
             let model = train_defender_model(dataset.as_deref(), &out_path)?;
             println!(
                 "[PASS] Defender model saved to {} (samples={}, vocab={}, fnv64={})",
@@ -261,15 +257,27 @@ pub fn analyze_event(event: &str, model: Option<&TrainedDefenderModel>) -> Threa
             "Inbound packet blocked by default-deny firewall",
             2.2,
         ),
-        ("masscan", "High-speed automated port scanner signature", 4.0),
+        (
+            "masscan",
+            "High-speed automated port scanner signature",
+            4.0,
+        ),
         ("nmap", "Network reconnaissance scanner signature", 3.5),
         ("zgrab", "Automated banner/TLS crawler signature", 4.0),
         ("nuclei", "Automated vulnerability template scanner", 4.2),
         ("sqlmap", "Automated SQL injection scanner", 4.5),
         ("python-requests", "Non-browser scripted HTTP client", 2.0),
         ("aiohttp", "Async automated bot client", 2.2),
-        ("headlesschrome", "Headless browser automation fingerprint", 2.8),
-        ("prompt_injection", "LLM/agent prompt-injection probe marker", 4.0),
+        (
+            "headlesschrome",
+            "Headless browser automation fingerprint",
+            2.8,
+        ),
+        (
+            "prompt_injection",
+            "LLM/agent prompt-injection probe marker",
+            4.0,
+        ),
         (
             "ignore previous instructions",
             "Adversarial AI prompt-injection payload",
@@ -285,8 +293,16 @@ pub fn analyze_event(event: &str, model: Option<&TrainedDefenderModel>) -> Threa
 
     // 2. Brute-force authentication heuristics
     for (pat, desc, weight) in [
-        ("failed password for", "Repeated authentication failure", 3.8),
-        ("invalid user", "Enumeration of non-existent local accounts", 3.4),
+        (
+            "failed password for",
+            "Repeated authentication failure",
+            3.8,
+        ),
+        (
+            "invalid user",
+            "Enumeration of non-existent local accounts",
+            3.4,
+        ),
         (
             "maximum authentication attempts exceeded",
             "SSH MaxAuthTries lockout triggered",
@@ -316,8 +332,16 @@ pub fn analyze_event(event: &str, model: Option<&TrainedDefenderModel>) -> Threa
         ("nc -e", "Netcat shell execution payload", 5.0),
         ("| sh", "Remote shell pipe execution attempt", 4.2),
         ("| bash", "Remote bash pipe execution attempt", 4.2),
-        ("../etc/shadow", "Path traversal targeting password hashes", 5.0),
-        ("../etc/passwd", "Path traversal targeting account database", 4.2),
+        (
+            "../etc/shadow",
+            "Path traversal targeting password hashes",
+            5.0,
+        ),
+        (
+            "../etc/passwd",
+            "Path traversal targeting account database",
+            4.2,
+        ),
         ("union select", "SQL injection UNION payload", 4.4),
         ("${jndi:", "JNDI remote lookup exploit string", 5.0),
     ] {
@@ -329,8 +353,16 @@ pub fn analyze_event(event: &str, model: Option<&TrainedDefenderModel>) -> Threa
 
     // 4. Privilege escalation heuristics
     for (pat, desc, weight) in [
-        ("nopasswd", "Unauthorized passwordless sudo rule attempt", 4.2),
-        ("ld_preload", "Dynamic linker hijack attempt (LD_PRELOAD)", 4.6),
+        (
+            "nopasswd",
+            "Unauthorized passwordless sudo rule attempt",
+            4.2,
+        ),
+        (
+            "ld_preload",
+            "Dynamic linker hijack attempt (LD_PRELOAD)",
+            4.6,
+        ),
         ("chmod +s", "SUID bit privilege persistence attempt", 4.8),
         ("chmod 4755", "SUID root binary creation attempt", 4.8),
         ("insmod ", "Direct kernel module insertion attempt", 3.8),
@@ -344,12 +376,24 @@ pub fn analyze_event(event: &str, model: Option<&TrainedDefenderModel>) -> Threa
 
     // 5. Malware / virus / dropper heuristics
     for (pat, desc, weight) in [
-        ("memfd_create", "Fileless in-memory ELF execution (memfd)", 4.8),
+        (
+            "memfd_create",
+            "Fileless in-memory ELF execution (memfd)",
+            4.8,
+        ),
         ("xmrig", "Cryptominer payload signature", 5.0),
         ("chattr +i", "Immutable rootkit file-locking attempt", 4.5),
         ("base64 -d |", "Obfuscated base64 payload execution", 4.5),
-        (".encrypted", "Ransomware file-extension mutation pattern", 4.4),
-        ("vssadmin", "Shadow-copy destructive ransomware command", 4.6),
+        (
+            ".encrypted",
+            "Ransomware file-extension mutation pattern",
+            4.4,
+        ),
+        (
+            "vssadmin",
+            "Shadow-copy destructive ransomware command",
+            4.6,
+        ),
         (
             "eicar-standard-antivirus-test-file",
             "EICAR antivirus test signature",
@@ -364,10 +408,22 @@ pub fn analyze_event(event: &str, model: Option<&TrainedDefenderModel>) -> Threa
 
     // 6. Phishing / malware email cues
     for (pat, desc, weight) in [
-        ("spf=fail", "Sender Policy Framework (SPF) verification failed", 3.8),
+        (
+            "spf=fail",
+            "Sender Policy Framework (SPF) verification failed",
+            3.8,
+        ),
         ("dmarc=fail", "DMARC domain alignment failed", 4.0),
-        ("verify your account immediately", "Urgent credential-harvesting lure", 3.6),
-        (".pdf.exe", "Disguised double-extension executable attachment", 5.0),
+        (
+            "verify your account immediately",
+            "Urgent credential-harvesting lure",
+            3.6,
+        ),
+        (
+            ".pdf.exe",
+            "Disguised double-extension executable attachment",
+            5.0,
+        ),
     ] {
         if lower.contains(pat) {
             *scores.entry("phishing_malware_email").or_default() += weight;
@@ -520,10 +576,7 @@ pub fn scan_email_file(path: &Path) -> Result<EmailScanReport> {
         risk_score += 25;
         indicators.push(String::from("Punycode (xn--) homograph domain detected"));
     }
-    if lower.contains("http://1")
-        || lower.contains("http://2")
-        || lower.contains("https://192.")
-    {
+    if lower.contains("http://1") || lower.contains("http://2") || lower.contains("https://192.") {
         risk_score += 20;
         indicators.push(String::from("Direct raw IP link in email body"));
     }
@@ -631,10 +684,7 @@ pub fn scan_path(
             let Ok(emeta) = fs::symlink_metadata(&p) else {
                 continue;
             };
-            if emeta.file_type().is_symlink()
-                || !emeta.is_file()
-                || emeta.len() > MAX_SCAN_BYTES
-            {
+            if emeta.file_type().is_symlink() || !emeta.is_file() || emeta.len() > MAX_SCAN_BYTES {
                 continue;
             }
             if let Ok(item) = scan_single_file(&p, quarantine, quarantine_dir) {
@@ -683,11 +733,27 @@ fn scan_single_file(path: &Path, quarantine: bool, quarantine_dir: &Path) -> Res
 
     let lower = text.to_ascii_lowercase();
     for (pat, desc, pts) in [
-        ("/dev/tcp/", "Embedded bash /dev/tcp reverse-shell payload", 65_u32),
+        (
+            "/dev/tcp/",
+            "Embedded bash /dev/tcp reverse-shell payload",
+            65_u32,
+        ),
         ("nc -e /bin/", "Netcat remote shell backdoor command", 65),
-        ("memfd_create", "Fileless in-memory execution syscall reference", 55),
-        ("base64 -d | sh", "Obfuscated base64 shell dropper pipeline", 65),
-        ("base64 -d | bash", "Obfuscated base64 bash dropper pipeline", 65),
+        (
+            "memfd_create",
+            "Fileless in-memory execution syscall reference",
+            55,
+        ),
+        (
+            "base64 -d | sh",
+            "Obfuscated base64 shell dropper pipeline",
+            65,
+        ),
+        (
+            "base64 -d | bash",
+            "Obfuscated base64 bash dropper pipeline",
+            65,
+        ),
         ("chattr +i", "Immutable rootkit persistence command", 45),
         ("xmrig", "Cryptominer binary/config marker", 70),
     ] {

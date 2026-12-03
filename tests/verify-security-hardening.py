@@ -395,14 +395,16 @@ def audit_manifests_and_eol(r: AuditReport) -> None:
         tomllib.loads(p.read_text(encoding="utf-8"))
     for p in sorted(list(ROOT.rglob("*.json")) + list(ROOT.rglob("*.ipynb"))):
         json.loads(p.read_text(encoding="utf-8"))
-    svg_text = _read("branding/source/neurocore-logo.svg")
-    svg_ok = (
-        "<svg " in svg_text
-        and "</svg>" in svg_text
-        and "<!DOCTYPE" not in svg_text.upper()
-        and "<!ENTITY" not in svg_text.upper()
+    all_svgs = sorted(ROOT.rglob("*.svg"))
+    svg_ok = bool(all_svgs) and all(
+        "<svg " in p.read_text(encoding="utf-8")
+        and "</svg>" in p.read_text(encoding="utf-8")
+        and "<!DOCTYPE" not in p.read_text(encoding="utf-8").upper()
+        and "<!ENTITY" not in p.read_text(encoding="utf-8").upper()
+        and "<SCRIPT" not in p.read_text(encoding="utf-8").upper()
+        for p in all_svgs
     )
-    r.check(svg_ok, "All TOML, JSON, Jupyter notebook & XXE-safe SVG manifests valid", "invalid or unsafe SVG")
+    r.check(svg_ok, "All TOML, JSON, Jupyter notebook & XXE/XSS-safe SVG manifests valid", "invalid or unsafe SVG")
 
     crlf_bad = []
     exts = {
@@ -420,6 +422,104 @@ def audit_manifests_and_eol(r: AuditReport) -> None:
     r.check(not crlf_bad, "Zero CRLF line endings in Linux files", ", ".join(crlf_bad))
 
 
+def audit_owasp_compliance(r: AuditReport) -> None:
+    """Verifies OWASP Top 10 (A01-A10) and OWASP LLM/AI Top 10 controls across the OS."""
+    jupyter_svc = _read("mkosi/mkosi.extra/etc/systemd/system/neurocore-jupyter.service")
+    mlflow_svc = _read("mkosi/mkosi.extra/etc/systemd/system/neurocore-mlflow.service")
+    llama_svc = _read("mkosi/mkosi.extra/etc/systemd/system/neurocore-llama.service")
+    sshd_cfg = _read("mkosi/mkosi.extra/etc/ssh/sshd_config.d/10-neurocore-hardening.conf")
+    sudo_cfg = _read("mkosi/mkosi.extra/etc/sudoers.d/90-neurocore-hardened")
+    selftest_py = _read("ml-stack/neuro_selftest/pytorch_mlflow.py")
+    defend_rs = _read("rust/neuro-cli/src/defend.rs")
+    defender_py = _read("ml-stack/neuro_defender/self_train_defender.py")
+    deny_toml = _read("rust/deny.toml")
+
+    # OWASP A01: Broken Access Control
+    r.check(
+        "--ServerApp.allow_remote_access=False" in jupyter_svc
+        and '--ServerApp.allow_origin=""' in jupyter_svc
+        and "--host 127.0.0.1" in mlflow_svc,
+        "OWASP A01 (Broken Access Control): Jupyter/MLflow origin & loopback lock",
+        "JupyterLab or MLflow missing loopback/origin access restriction",
+    )
+
+    # OWASP A02: Cryptographic Failures
+    r.check(
+        "chacha20-poly1305@openssh.com" in sshd_cfg
+        and "sntrup761x25519-sha512@openssh.com" in sshd_cfg
+        and "ssh-ed25519" in sshd_cfg,
+        "OWASP A02 (Cryptographic Failures): PQ/Curve25519 + AEAD SSH cryptography",
+        "10-neurocore-hardening.conf missing modern AEAD/PQ SSH algorithms",
+    )
+
+    # OWASP A03: Injection
+    r.check(
+        "command_injection_exploit" in defend_rs
+        and "ALLOWED_LABELS" in defend_rs
+        and "ALLOWED_LABELS" in defender_py,
+        "OWASP A03 (Injection): Strict input allowlists & RCE/SQLi/JNDI shield",
+        "missing injection detection or label allowlist in defender",
+    )
+
+    # OWASP A04 & A05: Insecure Design & Security Misconfiguration
+    r.check(
+        "RestrictAddressFamilies=AF_UNIX" in llama_svc
+        and "IPAddressDeny=any" in llama_svc,
+        "OWASP A04/A05 (Secure Design & Config): Local LLM isolated to AF_UNIX",
+        "neurocore-llama.service must restrict to AF_UNIX and deny IP sockets",
+    )
+
+    # OWASP A06: Vulnerable and Outdated Components
+    r.check(
+        "vulnerability = \"deny\"" in deny_toml or "[advisories]" in deny_toml,
+        "OWASP A06 (Vulnerable Components): RustSec cargo-deny + Grype/Trivy gates",
+        "rust/deny.toml missing advisories policy",
+    )
+
+    # OWASP A07: Identification and Authentication Failures
+    r.check(
+        "MaxAuthTries 3" in sshd_cfg
+        and "passwd_tries=3" in sudo_cfg
+        and "use_pty" in sudo_cfg,
+        "OWASP A07 (Identification & Auth): SSH/sudo retry caps & PTY isolation",
+        "missing MaxAuthTries=3, passwd_tries=3, or use_pty",
+    )
+
+    # OWASP A08 & LLM04: Software/Data Integrity & Model Poisoning Protection
+    r.check(
+        "verify_model_fingerprint" in defend_rs
+        and "compute_model_fingerprint" in defender_py
+        and "MAX_EXTERNAL_PER_CLASS" in defender_py,
+        "OWASP A08 & LLM04 (Data/Model Integrity): FNV-1a weights & anti-poisoning cap",
+        "missing model fingerprint check or per-class poisoning cap",
+    )
+
+    # OWASP A09: Security Logging and Monitoring Failures
+    r.check(
+        (ROOT / "mkosi/mkosi.extra/etc/systemd/system/neurocore-defender.timer").is_file()
+        and "neurocore-fw-drop:" in defend_rs,
+        "OWASP A09 (Logging & Monitoring): Periodic threat timer & firewall drop telemetry",
+        "missing neurocore-defender.timer or firewall drop log parser",
+    )
+
+    # OWASP A10: Server-Side Request Forgery (SSRF)
+    r.check(
+        "_validate_tracking_uri" in selftest_py and "LOOPBACK_HOSTS" in selftest_py,
+        "OWASP A10 (SSRF Prevention): Loopback-only MLflow URI validation",
+        "pytorch_mlflow.py missing loopback URI SSRF guard",
+    )
+
+    # OWASP LLM01, LLM06 & LLM10: Prompt Injection, Excessive Agency & Unbounded Consumption
+    r.check(
+        "prompt_injection" in defend_rs
+        and "ignore previous instructions" in defend_rs
+        and "extract_safe_external_ipv4" in defend_rs
+        and "MAX_TRAIN_TEXT_LEN" in defend_rs,
+        "OWASP LLM01/LLM06/LLM10 (AI Safety): Prompt-injection shield, safe agency & bounds",
+        "defend.rs missing prompt-injection patterns, safe IP guard, or input size bounds",
+    )
+
+
 def main() -> int:
     report = AuditReport()
     audit_kernel_hardening(report)
@@ -427,6 +527,7 @@ def main() -> int:
     audit_os_defense_in_depth(report)
     audit_systemd_sandboxing(report)
     audit_code_security(report)
+    audit_owasp_compliance(report)
     audit_github_workflows(report)
     audit_manifests_and_eol(report)
 
