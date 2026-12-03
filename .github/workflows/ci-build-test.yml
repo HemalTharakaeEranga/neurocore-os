@@ -104,18 +104,29 @@ jobs:
       - name: Stage verified MIT Fashion-MNIST & CC0 synthetic tabular datasets
         run: make ml-stack
 
-      - name: Build mkosi image and reproducible hybrid BIOS/UEFI ISO
+      - name: Build mkosi image, reproducible hybrid BIOS/UEFI ISO & VirtualBox VDI
         env:
           PROFILE: ${{ inputs.profile || 'baremetal-foss' }}
         run: |
           make image PROFILE="${PROFILE}"
-          make iso PROFILE="${PROFILE}"
+          make iso vdi PROFILE="${PROFILE}"
           make sbom PROFILE="${PROFILE}"
+          (cd out && sha256sum neurocore-*-"${PROFILE}"-amd64.iso neurocore-*-"${PROFILE}"-amd64.vdi > "SHA256SUMS-${PROFILE}")
 
       - name: Run headless QEMU/KVM dual-firmware (BIOS + UEFI) boot smoke tests
         env:
           PROFILE: ${{ inputs.profile || 'baremetal-foss' }}
         run: sg kvm -c "make verify"
+
+      - name: Upload Boot-Verified ISO & VirtualBox VDI Artifacts
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: neurocore-iso-vdi-${{ inputs.profile || 'baremetal-foss' }}
+          retention-days: 7
+          path: |
+            out/neurocore-*-${{ inputs.profile || 'baremetal-foss' }}-amd64.iso
+            out/neurocore-*-${{ inputs.profile || 'baremetal-foss' }}-amd64.vdi
+            out/SHA256SUMS-${{ inputs.profile || 'baremetal-foss' }}
 
       - name: Upload boot console logs on failure
         if: failure()

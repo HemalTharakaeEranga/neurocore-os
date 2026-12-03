@@ -137,5 +137,10 @@ jobs:
         with:
           name: neurocore-release-${{ matrix.profile }}
           path: |
-            out/neurocore-*-${{ matrix.profile }}*
+            out/neurocore-*-${{ matrix.profile }}-amd64.iso*
+            out/neurocore-*-${{ matrix.profile }}-amd64.vdi*
+            out/neurocore-*-${{ matrix.profile }}-amd64.qcow2*
+            out/neurocore-*-${{ matrix.profile }}-sources.tar.zst*
+            out/neurocore-*-${{ matrix.profile }}.spdx.json*
+            out/neurocore-*-${{ matrix.profile }}.cdx.json*
             out/SHA256SUMS-${{ matrix.profile }}*
