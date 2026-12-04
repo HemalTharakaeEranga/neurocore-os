@@ -101,11 +101,11 @@ Follow these exact keystrokes in order:
 Once logged in at `neuro@neurocore:~$`, run these two commands to create your own named administrator account:
 
 ```bash
-sudo adduser hemal
-sudo usermod -aG sudo,video,render hemal
+sudo adduser example
+sudo usermod -aG sudo,video,render example
 ```
 
-Enter `neuro`'s password when `[sudo] password for neuro:` asks, then choose a password for `hemal`. From now on, you can type `hemal` directly at `neurocore login:`.
+Enter `neuro`'s password when `[sudo] password for neuro:` asks, then choose a password for `hemal`. From now on, you can type `example` directly at `neurocore login:`.
 
 ---
 
@@ -189,7 +189,7 @@ systemctl status neurocore-defender.timer
 | Problem You See | Why It Happens | Exact Fix |
 | --- | --- | --- |
 | Typing at `Password:` shows no letters or `*` | Standard Linux terminal security (`echo` off during password entry) | Type `neurocore` blindly and press **Enter**. |
-| `Login incorrect` after typing `hemal` or `admin` | Only `neuro` exists out of the box (`root` is locked) | Type `neuro` at `neurocore login:`, log in once, then run `sudo adduser hemal`. |
+| `Login incorrect` after typing `hemal` or `admin` | Only `neuro` exists out of the box (`root` is locked) | Type `neuro` at `neurocore login:`, log in once, then run `sudo adduser example`. |
 | Typing `neuro` jumps straight back to `neurocore login:` without `Password:` | Booting an older unpatched image built before `login` was added to Debian 13 config | Boot the updated `.vdi` in `D:\NeuroCore OS\out\neurocore-0.1.0-alpha-baremetal-foss-amd64.vdi` or download the latest green CI artifact from GitHub Actions. |
 | VirtualBox still shows the red Debian `"64"` icon | `--iconfile` was not applied yet or VirtualBox Manager was still open | Power off the VM, run `VBoxManage modifyvm "NeuroCore-OS-Spark" --iconfile "D:\NeuroCore OS\branding\source\neurocore-vbox-icon.png"`, and restart VirtualBox Manager. |
 | Mouse cursor is stuck inside the VM window | VirtualBox captured mouse input | Press **Right `Ctrl`** (the Host Key) once to release the mouse back to Windows. |
