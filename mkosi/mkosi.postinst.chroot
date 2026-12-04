@@ -14,7 +14,13 @@ if [[ -f /usr/lib/os-release ]]; then
     ln -sf ../usr/lib/os-release /etc/os-release
 fi
 
-# 2. Lock root login password and provision unprivileged accounts
+# 2. Verify interactive console login binary exists (Debian 13 split 'login' from Essential)
+if ! command -v login >/dev/null 2>&1; then
+    echo "ERROR: /bin/login missing from rootfs; ensure 'login' package is installed." >&2
+    exit 1
+fi
+
+# Lock root login password and provision unprivileged accounts
 passwd -l root || true
 chmod 0700 /root
 

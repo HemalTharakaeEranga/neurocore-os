@@ -37,7 +37,7 @@ Polyglot AI/ML workloads (Python `uv`, Rust `1.100`, standalone Apache-2.0 Mojo 
 
 ## How NeuroCore OS Is Built & Verified
 
-Every release ISO, VirtualBox `.vdi`, and QEMU `.qcow2` is assembled deterministically from this repository—either automatically in **GitHub Actions** or locally inside **WSL2 / Linux**—and gated by 75 OS hardening checks, Syft SBOM license verification, Grype/Trivy/CodeQL vulnerability scans, dual-firmware KVM boot tests, and keyless Sigstore signing.
+Every release ISO, VirtualBox `.vdi`, and QEMU `.qcow2` is assembled deterministically from this repository—either automatically in **GitHub Actions** or locally inside **WSL2 / Linux**—and gated by 90 OS & OWASP hardening checks, Syft SBOM license verification, Grype/Trivy/CodeQL vulnerability scans, dual-firmware KVM boot tests, and keyless Sigstore signing.
 
 ![NeuroCore OS Deterministic Build & Security Pipeline](docs/diagrams/02-build-pipeline.jpg)
 
@@ -60,7 +60,8 @@ Neither profile pre-bundles Modular MAX (source-available MAX License), propriet
 
 ## Documentation & Quickstart Guides
 
-- **[docs/RUNBOOK.md](docs/RUNBOOK.md)** — Complete step-by-step operator & developer runbook: Git clone/pull/push/merge workflow, downloading or building `.iso`/`.vdi` images, VirtualBox 7.2 installation, bootable USB pen drive & laptop guide, and secure SSH tunneling.
+- **[docs/VIRTUALBOX_LOGIN_AND_ICON_RUNBOOK.md](docs/VIRTUALBOX_LOGIN_AND_ICON_RUNBOOK.md)** — Dedicated VirtualBox launch, custom `Icon.jpg` VM icon setup (`--iconfile`), first-boot `neuro` login & invisible password rotation guide, and `neuro defend` quickstart.
+- **[docs/RUNBOOK.md](docs/RUNBOOK.md)** — Complete step-by-step operator & developer runbook: Git clone/pull/push/merge workflow, downloading or building `.iso`/`.vdi` images, VirtualBox installation, bootable USB pen drive & laptop guide, and secure SSH tunneling.
 - **[docs/BUILDING_WSL2.md](docs/BUILDING_WSL2.md)** — Local Windows + WSL2 build instructions.
 - **[docs/SECURITY_ARCHITECTURE.md](docs/SECURITY_ARCHITECTURE.md)** — Defense-in-depth hardening audit & GitHub Actions verification workflow.
 
@@ -82,12 +83,13 @@ make verify          # Run headless QEMU/KVM BIOS + UEFI smoke tests
 ### VirtualBox 7.2 Quickstart
 
 1. Download **`neurocore-release-baremetal-foss`** from [GitHub Actions Releases](https://github.com/HemalTharakaeEranga/neurocore-os/actions/workflows/release-iso.yml) (or build locally into `out/`).
-2. Create a **Linux → Debian (64-bit)** VM with **4 vCPUs**, **8192 MB RAM**, **128 MB VMSVGA**, **NAT**, and **EFI enabled** (Legacy BIOS also works).
+2. Create a **Linux → Debian (64-bit)** VM with **4 vCPUs**, **4096–8192 MB RAM**, **128 MB VMSVGA**, **NAT**, **EFI enabled**, and `--iconfile branding/source/neurocore-vbox-icon.png` (so VirtualBox displays your NeuroCore `Icon.jpg` logo instead of Debian's red `"64"` icon).
 3. Attach `neurocore-0.1.0-alpha-baremetal-foss-amd64.vdi` (persistent disk) or boot the hybrid `.iso`.
-4. Log in on console as `neuro` / `neurocore` (forced password rotation on first login), then run:
+4. Log in on console as `neuro` / `neurocore` (typing is invisible at `Password:`; forced password rotation runs on first login — see **[docs/VIRTUALBOX_LOGIN_AND_ICON_RUNBOOK.md](docs/VIRTUALBOX_LOGIN_AND_ICON_RUNBOOK.md)**), then run:
    ```bash
    neuro check --bench
    neuro selftest
+   neuro defend watch --once
    neuro new mojo-simd ~/workspace/demo
    ```
 5. To open loopback-hardened **MLflow (`:5000`)** and **JupyterLab (`:8888`)** from your Windows host browser safely, follow the key-only SSH tunnel steps in **[docs/RUNBOOK.md § 3.7](docs/RUNBOOK.md#37-opening-mlflow-5000--jupyterlab-8888-safely-from-windows)**.
@@ -102,7 +104,7 @@ make verify          # Run headless QEMU/KVM BIOS + UEFI smoke tests
 - `ml-stack/` — `pixi` + `uv` manifests, `llama.cpp v1.0.0` dynamic-backend build script, MIT/CC0 dataset fetchers, self-tests, and quickstart notebook.
 - `mkosi/` — Declarative Debian 13 "Trixie" image builder, profiles, chroot post-install, and FHS 3.0 `/etc`/`/usr` hardening overlay.
 - `packaging/` — Reproducible Zstd SquashFS + tri-mode BIOS/UEFI `grub-mkrescue` ISO, `.vdi`, `.qcow2`, and GPLv2 CCS packager.
-- `tests/` & `.github/workflows/` — KVM BIOS/UEFI QEMU smoke tests, VirtualBox smoke tests, 75-check security hardening gate, SBOM license policy gate, REUSE 3.3 lint, Grype/Trivy/CodeQL scans, and keyless Sigstore signing.
+- `tests/` & `.github/workflows/` — KVM BIOS/UEFI QEMU smoke tests, VirtualBox smoke tests, 90-check OS & OWASP security hardening gate, SBOM license policy gate, REUSE 3.3 lint, Grype/Trivy/CodeQL scans, and keyless Sigstore signing.
 
 ## Licensing & Governance
 

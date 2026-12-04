@@ -212,6 +212,13 @@ def audit_os_defense_in_depth(r: AuditReport) -> None:
         "Safe optional group handling in mkosi.postinst.chroot",
         "postinst should guard optional plugdev group",
     )
+    base_pkgs = _read("mkosi/mkosi.conf.d/10-base-debian13.conf")
+    r.check(
+        "\n        login\n" in base_pkgs
+        and (ROOT / "branding/source/neurocore-vbox-icon.png").is_file(),
+        "Interactive console login package & custom VirtualBox Icon.jpg asset present",
+        "10-base-debian13.conf missing 'login' package or neurocore-vbox-icon.png missing",
+    )
 
 
 def audit_systemd_sandboxing(r: AuditReport) -> None:

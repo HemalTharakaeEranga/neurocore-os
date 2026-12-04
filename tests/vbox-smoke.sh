@@ -39,8 +39,15 @@ cleanup() {
 }
 trap cleanup EXIT
 
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
+ICON_PNG="${REPO_ROOT}/branding/source/neurocore-vbox-icon.png"
+
 echo "==> Creating VirtualBox VM '${VM_NAME}' (4 vCPU, 8192 MiB RAM, firmware=${FIRMWARE})"
 "${VBOX_BIN}" createvm --name "${VM_NAME}" --ostype Debian_64 --register
+if [[ -f "${ICON_PNG}" ]]; then
+    "${VBOX_BIN}" modifyvm "${VM_NAME}" --iconfile "${ICON_PNG}"
+fi
 "${VBOX_BIN}" modifyvm "${VM_NAME}" \
     --cpus 4 \
     --memory 8192 \

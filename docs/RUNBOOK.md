@@ -11,9 +11,11 @@ This step-by-step runbook covers everything you need to:
 
 1. **Clone, pull, branch, commit, push, and merge** code cleanly with Git & GitHub.
 2. **Download or build** bootable NeuroCore OS `.iso` (Live BIOS/UEFI) and `.vdi` (VirtualBox disk) images.
-3. **Install and run NeuroCore OS in VirtualBox 7.2** on Windows, macOS, or Linux.
+3. **Install and run NeuroCore OS in VirtualBox 7.x** (including setting your custom `Icon.jpg` VM icon and first-boot login).
 4. **Create a bootable USB pen drive and boot on a real laptop** safely.
-5. **Verify OS security hardening, run AI/ML self-tests, and troubleshoot** common issues.
+5. **Verify OS security hardening, run `neuro defend` & AI/ML self-tests, and troubleshoot** common issues.
+
+> **Quick Link — VirtualBox Login & Custom Icon Guide:** For dedicated step-by-step VirtualBox icon replacement (`--iconfile branding/source/neurocore-vbox-icon.png`), invisible password entry, and first-login rotation instructions, see **[VIRTUALBOX_LOGIN_AND_ICON_RUNBOOK.md](VIRTUALBOX_LOGIN_AND_ICON_RUNBOOK.md)**.
 
 ---
 
@@ -230,12 +232,14 @@ Use this to test the read-only Live Workstation (changes stay in RAM and reset o
 To create a persistent VM in seconds from Windows PowerShell (replace the `.vdi` path with yours):
 
 ```powershell
-$VBox = "C:\Program Files\Oracle\VirtualBox\VBoxManage.exe"
+$VBox = "D:\VR\VBoxManage.exe"
+if (-not (Test-Path $VBox)) { $VBox = "C:\Program Files\Oracle\VirtualBox\VBoxManage.exe" }
 $Vdi  = "D:\NeuroCore OS\out\neurocore-0.1.0-alpha-baremetal-foss-amd64.vdi"
+$Icon = "D:\NeuroCore OS\branding\source\neurocore-vbox-icon.png"
 $Name = "NeuroCore-OS-Spark"
 
 & $VBox createvm --name $Name --ostype Debian_64 --register
-& $VBox modifyvm $Name --cpus 4 --memory 8192 --vram 128 --graphicscontroller vmsvga --firmware efi --nic1 nat
+& $VBox modifyvm $Name --iconfile $Icon --cpus 4 --memory 4096 --vram 128 --graphicscontroller vmsvga --firmware efi --nic1 nat
 & $VBox storagectl $Name --name "SATA" --add sata --controller IntelAhci
 & $VBox storageattach $Name --storagectl "SATA" --port 0 --device 0 --type hdd --medium $Vdi
 & $VBox startvm $Name --type gui
@@ -248,15 +252,21 @@ By design, NeuroCore OS ships hardened out of the box:
 - `root` password login is **locked** (`passwd -l root`).
 - `ssh.service` is **disabled** by default.
 - `sudo` requires your user password (`NOPASSWD:ALL` is never enabled).
-- The default local console account **`neuro`** forces an immediate password change on first login (`chage -d 0 neuro`):
+- The default local console account **`neuro`** forces an immediate password change on first login (`chage -d 0 neuro`).
+- **Important:** Linux hides characters while typing passwords—**no `*` or dots appear** at `Password:`. Always log in as `neuro` first (accounts like `hemal` can be created right after login with `sudo adduser hemal`).
 
-1. At the `neurocore login:` prompt, enter:
-   - **Username:** `neuro`
-   - **Password:** `neurocore`
-2. You will immediately be prompted:
-   - `Current password:` -> type `neurocore`
-   - `New password:` -> type your strong personal password
-   - `Retype new password:` -> re-type your password
+1. Click inside the VM window, and at the `neurocore login:` prompt type:
+   - **Username:** `neuro` *(press Enter)*
+   - **Password:** `neurocore` *(invisible while typing — press Enter)*
+2. On the very first login, complete the mandatory 3-step password rotation *(all 3 inputs are invisible while typing)*:
+   - `Current password:` -> type `neurocore` and press **Enter**
+   - `New password:` -> type your strong personal password (e.g. `NeuroCore@2026!`) and press **Enter**
+   - `Retype new password:` -> re-type that exact new password and press **Enter**
+3. *(Optional)* Create your own named sudo account once at `neuro@neurocore:~$`:
+   ```bash
+   sudo adduser hemal
+   sudo usermod -aG sudo,video,render hemal
+   ```
 
 ### 3.6 Post-Boot Verification & AI/ML Quickstart Inside NeuroCore OS
 
@@ -415,7 +425,7 @@ sudo resize2fs /dev/sdX2
 ### 5.1 Repository & OWASP Security Compliance Checks (Run Before Any Push)
 
 ```bash
-# 89-check OS hardening, OWASP Top 10 + LLM Top 10, patch integrity & workflow SHA gate
+# 90-check OS hardening, OWASP Top 10 + LLM Top 10, patch integrity & workflow SHA gate
 python3 tests/verify-security-hardening.py
 
 # SBOM license quarantine self-tests
@@ -470,7 +480,7 @@ systemctl status neurocore-defender.timer
 ```
 
 Every push and Pull Request on GitHub automatically runs:
-- **Security Audit & Hardening Gate** (`Gitleaks`, 89-check OS + OWASP hardening audit, `ShellCheck`, `Bandit`, `Ruff`, `actionlint`, `zizmor`, `cargo clippy/test/deny`, `CodeQL SAST`, `Syft + Grype + Trivy`, and `PR Dependency Review`)
+- **Security Audit & Hardening Gate** (`Gitleaks`, 90-check OS + OWASP hardening audit, `ShellCheck`, `Bandit`, `Ruff`, `actionlint`, `zizmor`, `cargo clippy/test/deny`, `CodeQL SAST`, `Syft + Grype + Trivy`, and `PR Dependency Review`)
 - **REUSE 3.3, Static Lint & SBOM Policy** (including `self_train_defender.py --self-test`)
 - **CI Build & Dual-Firmware KVM Boot Test** (full Debian 13 `mkosi` image + hybrid ISO BIOS/UEFI + GPT Disk/VDI UEFI KVM boot)
 
@@ -494,3 +504,5 @@ neuro addon enable nvidia-cuda   # Shows license prompt before enabling propriet
 | `ssh` connection refused to VM | `ssh.service` is disabled by default for security | Enable key-only SSH explicitly as shown in **Section 3.7**. |
 | USB pen drive does not appear in laptop boot menu | Secure Boot enabled or InsydeH2O DD incompatibility | Disable **Secure Boot** in BIOS; if still unseen, re-flash in Rufus with **ISO Image mode (GPT / UEFI)**. |
 | `sudo` asks for password | `NOPASSWD:ALL` is intentionally removed for security | Enter the new personal password you set during first-login rotation. |
+| Typing password shows nothing / `Login incorrect` for custom name | Linux hides password echo; only `neuro` exists on first boot | Type `neuro` -> `neurocore` *(blindly)* -> rotate password; see **[VIRTUALBOX_LOGIN_AND_ICON_RUNBOOK.md](VIRTUALBOX_LOGIN_AND_ICON_RUNBOOK.md)**. |
+| VirtualBox shows red Debian `"64"` icon instead of `Icon.jpg` | Default `Debian_64` guest icon used until `--iconfile` is set | Run `VBoxManage modifyvm "NeuroCore-OS-Spark" --iconfile "D:\NeuroCore OS\branding\source\neurocore-vbox-icon.png"`. |
