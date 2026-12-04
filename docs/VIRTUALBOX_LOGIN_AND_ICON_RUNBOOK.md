@@ -189,7 +189,7 @@ systemctl status neurocore-defender.timer
 | Problem You See | Why It Happens | Exact Fix |
 | --- | --- | --- |
 | Typing at `Password:` shows no letters or `*` | Standard Linux terminal security (`echo` off during password entry) | Type `neurocore` blindly and press **Enter**. |
-| `Login incorrect` after typing `hemal` or `admin` | Only `neuro` exists out of the box (`root` is locked) | Type `neuro` at `neurocore login:`, log in once, then run `sudo adduser example`. |
+| `Login incorrect` after typing `example` or `admin` | Only `neuro` exists out of the box (`root` is locked) | Type `neuro` at `neurocore login:`, log in once, then run `sudo adduser example`. |
 | Typing `neuro` jumps straight back to `neurocore login:` without `Password:` | Booting an older unpatched image built before `login` was added to Debian 13 config | Boot the updated `.vdi` in `D:\NeuroCore OS\out\neurocore-0.1.0-alpha-baremetal-foss-amd64.vdi` or download the latest green CI artifact from GitHub Actions. |
 | VirtualBox still shows the red Debian `"64"` icon | `--iconfile` was not applied yet or VirtualBox Manager was still open | Power off the VM, run `VBoxManage modifyvm "NeuroCore-OS-Spark" --iconfile "D:\NeuroCore OS\branding\source\neurocore-vbox-icon.png"`, and restart VirtualBox Manager. |
 | Mouse cursor is stuck inside the VM window | VirtualBox captured mouse input | Press **Right `Ctrl`** (the Host Key) once to release the mouse back to Windows. |
