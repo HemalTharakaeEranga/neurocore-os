@@ -9,14 +9,14 @@ use std::process::Command;
 
 pub fn run(no_systemd: bool) -> Result<()> {
     let mut failures = Vec::new();
-    println!("=== NeuroCore OS v0.1.0-alpha ('Spark') Release Gate Self-Test ===");
+    println!("=== NeuroCore v0.1.0-alpha Release Gate Self-Test ===");
 
     // Gate 1: OS identity
     match fs::read_to_string("/etc/os-release") {
         Ok(content)
             if content.contains("ID=neurocore") && content.contains("VERSION_ID=\"0.1.0\"") =>
         {
-            println!("[PASS] Gate 1: /etc/os-release matches NeuroCore OS 0.1.0");
+            println!("[PASS] Gate 1: /etc/os-release matches NeuroCore 0.1.0");
         }
         Ok(_) => {
             failures.push("Gate 1: /etc/os-release missing ID=neurocore or VERSION_ID=\"0.1.0\"")

@@ -1,0 +1,177 @@
+<!--
+SPDX-FileCopyrightText: 2026 NeuroCore OS Contributors
+SPDX-License-Identifier: CC-BY-4.0
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-label="NeuroCore Version History, Updates and Release Roadmap Chart">
+  <defs>
+    <pattern id="grid5" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#16202e" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="bg5" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b0f14"/>
+      <stop offset="100%" stop-color="#070b10"/>
+    </linearGradient>
+    <linearGradient id="em5" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#22c55e"/>
+    </linearGradient>
+    <linearGradient id="cy5" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="am5" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#bg5)"/>
+  <rect width="1600" height="1000" fill="url(#grid5)" opacity="0.55"/>
+
+  <!-- Main Header -->
+  <text x="800" y="64" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="34" font-weight="800" letter-spacing="1.2">NEUROCORE — VERSION UPDATES &amp; MULTI-RELEASE ROADMAP</text>
+  <text x="800" y="92" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="16" font-weight="600">4 Completed v0.1.0-alpha Milestone Updates Delivered  ·  6-Stage Release Plan Through v1.0.0 LTS</text>
+  <rect x="240" y="106" width="1120" height="4" rx="2" fill="url(#em5)"/>
+
+  <!-- SECTION A: DELIVERED v0.1.0-alpha UPDATES -->
+  <rect x="44" y="130" width="1512" height="310" rx="18" fill="#0f172a" stroke="#1e293b" stroke-width="2"/>
+  <text x="74" y="168" fill="#22c55e" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="20" font-weight="800">COMPLETED VERSION UPDATES IN CURRENT v0.1.0-alpha SERIES (4 DELIVERED REVISIONS)</text>
+
+  <!-- Card 1 -->
+  <g transform="translate(70, 188)">
+    <rect width="342" height="226" rx="14" fill="#0b1320" stroke="#22c55e" stroke-width="1.8"/>
+    <rect x="16" y="14" width="160" height="26" rx="13" fill="#0f291e"/>
+    <text x="96" y="32" text-anchor="middle" fill="#22c55e" font-family="Consolas, monospace" font-size="13" font-weight="700">v0.1.0-alpha.1 · DONE</text>
+    <text x="18" y="66" fill="#f8fafc" font-family="Segoe UI, Inter, sans-serif" font-size="17" font-weight="800">Core Platform &amp; ML Stack</text>
+    <text x="18" y="94" fill="#cbd5e1" font-family="Segoe UI, Inter, sans-serif" font-size="13.5">• Debian 13.7 + Linux 6.18 LTS</text>
+    <text x="18" y="118" fill="#cbd5e1" font-family="Segoe UI, Inter, sans-serif" font-size="13.5">• CONFIG_RUST=y + sched_ext</text>
+    <text x="18" y="142" fill="#cbd5e1" font-family="Segoe UI, Inter, sans-serif" font-size="13.5">• Mojo 1.2 · Rust 1.100 · PyTorch</text>
+    <text x="18" y="166" fill="#cbd5e1" font-family="Segoe UI, Inter, sans-serif" font-size="13.5">• llama.cpp + Eclipse iceoryx2</text>
+    <text x="18" y="196" fill="#94a3b8" font-family="Consolas, monospace" font-size="12">core-libre &amp; baremetal-foss</text>
+  </g>
+
+  <!-- Arrow -->
+  <path d="M418 300 H436 M430 293 L438 300 L430 307" fill="none" stroke="#22c55e" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Card 2 -->
+  <g transform="translate(442, 188)">
+    <rect width="342" height="226" rx="14" fill="#0b1320" stroke="#22c55e" stroke-width="1.8"/>
+    <rect x="16" y="14" width="160" height="26" rx="13" fill="#0f291e"/>
+    <text x="96" y="32" text-anchor="middle" fill="#22c55e" font-family="Consolas, monospace" font-size="13" font-weight="700">v0.1.0-alpha.2 · DONE</text>
+    <text x="18" y="66" fill="#f8fafc" font-family="Segoe UI, Inter, sans-serif" font-size="17" font-weight="800">UEFI/BIOS Boot &amp; Packaging</text>
+    <text x="18" y="94" fill="#cbd5e1" font-family="Segoe UI, Inter, sans-serif" font-size="13.5">• Deterministic GPT ESP VDI boot</text>
+    <text x="18" y="118" fill="#cbd5e1" font-family="Segoe UI, Inter, sans-serif" font-size="13.5">• Matched vmlinuz + initrd ISO</text>
+    <text x="18" y="142" fill="#cbd5e1" font-family="Segoe UI, Inter, sans-serif" font-size="13.5">• 5-surface dark artwork pipeline</text>
+    <text x="18" y="166" fill="#cbd5e1" font-family="Segoe UI, Inter, sans-serif" font-size="13.5">• Dual BIOS + UEFI KVM CI gate</text>
+    <text x="18" y="196" fill="#94a3b8" font-family="Consolas, monospace" font-size="12">.iso · .vdi · .qcow2 · SBOM</text>
+  </g>
+
+  <!-- Arrow -->
+  <path d="M790 300 H808 M802 293 L810 300 L802 307" fill="none" stroke="#22c55e" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Card 3 -->
+  <g transform="translate(814, 188)">
+    <rect width="342" height="226" rx="14" fill="#0b1320" stroke="#22c55e" stroke-width="1.8"/>
+    <rect x="16" y="14" width="160" height="26" rx="13" fill="#0f291e"/>
+    <text x="96" y="32" text-anchor="middle" fill="#22c55e" font-family="Consolas, monospace" font-size="13" font-weight="700">v0.1.0-alpha.3 · DONE</text>
+    <text x="18" y="66" fill="#f8fafc" font-family="Segoe UI, Inter, sans-serif" font-size="17" font-weight="800">Autonomous AI Cyber Shield</text>
+    <text x="18" y="94" fill="#cbd5e1" font-family="Segoe UI, Inter, sans-serif" font-size="13.5">• neuro defend threat analyzer</text>
+    <text x="18" y="118" fill="#cbd5e1" font-family="Segoe UI, Inter, sans-serif" font-size="13.5">• Phishing .eml &amp; file quarantine</text>
+    <text x="18" y="142" fill="#cbd5e1" font-family="Segoe UI, Inter, sans-serif" font-size="13.5">• Anti-poisoning local ML trainer</text>
+    <text x="18" y="166" fill="#cbd5e1" font-family="Segoe UI, Inter, sans-serif" font-size="13.5">• Dynamic nftables IP blocklists</text>
+    <text x="18" y="196" fill="#94a3b8" font-family="Consolas, monospace" font-size="12">OWASP Top 10 + LLM Top 10</text>
+  </g>
+
+  <!-- Arrow -->
+  <path d="M1162 300 H1180 M1174 293 L1182 300 L1174 307" fill="none" stroke="#22c55e" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Card 4 -->
+  <g transform="translate(1186, 188)">
+    <rect width="344" height="226" rx="14" fill="#0b1f17" stroke="#22c55e" stroke-width="2.4"/>
+    <rect x="16" y="14" width="188" height="26" rx="13" fill="#22c55e"/>
+    <text x="110" y="32" text-anchor="middle" fill="#052e16" font-family="Consolas, monospace" font-size="13" font-weight="800">v0.1.0-alpha.4 · ACTIVE</text>
+    <text x="18" y="66" fill="#f8fafc" font-family="Segoe UI, Inter, sans-serif" font-size="17" font-weight="800">NeuroCore UX &amp; Dev Studio</text>
+    <text x="18" y="94" fill="#e2e8f0" font-family="Segoe UI, Inter, sans-serif" font-size="13.5">• Debian 13 login + apt + nano</text>
+    <text x="18" y="118" fill="#e2e8f0" font-family="Segoe UI, Inter, sans-serif" font-size="13.5">• Custom VirtualBox Icon.jpg logo</text>
+    <text x="18" y="142" fill="#e2e8f0" font-family="Segoe UI, Inter, sans-serif" font-size="13.5">• Unified "NeuroCore" branding</text>
+    <text x="18" y="166" fill="#e2e8f0" font-family="Segoe UI, Inter, sans-serif" font-size="13.5">• Polyglot AI/ML &amp; file runbooks</text>
+    <text x="18" y="196" fill="#22c55e" font-family="Consolas, monospace" font-size="12" font-weight="700">90/90 Hardening Checks PASS</text>
+  </g>
+
+  <!-- SECTION B: FUTURE RELEASE ROADMAP & PROGRESS CHART -->
+  <rect x="44" y="464" width="1512" height="492" rx="18" fill="#0f172a" stroke="#1e293b" stroke-width="2"/>
+  <text x="74" y="504" fill="#38bdf8" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="20" font-weight="800">NEUROCORE RELEASE ROADMAP &amp; ENGINEERING COMPLETION CHART (v0.1.0 → v1.0.0 LTS)</text>
+
+  <!-- Table / Chart Column Headers -->
+  <text x="74" y="540" fill="#94a3b8" font-family="Segoe UI, Inter, sans-serif" font-size="13" font-weight="700">VERSION</text>
+  <text x="230" y="540" fill="#94a3b8" font-family="Segoe UI, Inter, sans-serif" font-size="13" font-weight="700">STAGE</text>
+  <text x="380" y="540" fill="#94a3b8" font-family="Segoe UI, Inter, sans-serif" font-size="13" font-weight="700">READINESS BAR</text>
+  <text x="690" y="540" fill="#94a3b8" font-family="Segoe UI, Inter, sans-serif" font-size="13" font-weight="700">PLANNED CAPABILITIES &amp; ARCHITECTURAL DELIVERABLES</text>
+  <line x1="70" y1="552" x2="1530" y2="552" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Row 1: v0.1.0-alpha -->
+  <g transform="translate(0, 566)">
+    <rect x="66" y="0" width="1468" height="54" rx="10" fill="#0b1f17" stroke="#22c55e" stroke-width="1.4"/>
+    <text x="82" y="33" fill="#22c55e" font-family="Consolas, monospace" font-size="16" font-weight="800">v0.1.0-alpha</text>
+    <text x="230" y="33" fill="#22c55e" font-family="Segoe UI, Inter, sans-serif" font-size="14" font-weight="700">Released</text>
+    <rect x="380" y="16" width="240" height="22" rx="11" fill="#1e293b"/>
+    <rect x="380" y="16" width="240" height="22" rx="11" fill="url(#em5)"/>
+    <text x="632" y="32" fill="#22c55e" font-family="Consolas, monospace" font-size="14" font-weight="700">100%</text>
+    <text x="690" y="33" fill="#f8fafc" font-family="Segoe UI, Inter, sans-serif" font-size="14">Debian 13.7 + Linux 6.18 LTS, Rust/Mojo/PyTorch/llama.cpp, iceoryx2 IPC, neuro defend v1, ISO + VDI</text>
+  </g>
+
+  <!-- Row 2: v0.2.0-beta -->
+  <g transform="translate(0, 630)">
+    <rect x="66" y="0" width="1468" height="54" rx="10" fill="#0b1320" stroke="#243244" stroke-width="1.2"/>
+    <text x="82" y="33" fill="#38bdf8" font-family="Consolas, monospace" font-size="16" font-weight="800">v0.2.0-beta</text>
+    <text x="230" y="33" fill="#38bdf8" font-family="Segoe UI, Inter, sans-serif" font-size="14" font-weight="700">Next Up</text>
+    <rect x="380" y="16" width="240" height="22" rx="11" fill="#1e293b"/>
+    <rect x="380" y="16" width="144" height="22" rx="11" fill="url(#cy5)"/>
+    <text x="632" y="32" fill="#38bdf8" font-family="Consolas, monospace" font-size="14" font-weight="700">60%</text>
+    <text x="690" y="33" fill="#e2e8f0" font-family="Segoe UI, Inter, sans-serif" font-size="14">Guided bare-metal disk installer (TUI + Calamares), offline pre-hydrated uv/pixi bundle, dataset registry</text>
+  </g>
+
+  <!-- Row 3: v0.3.0-beta -->
+  <g transform="translate(0, 694)">
+    <rect x="66" y="0" width="1468" height="54" rx="10" fill="#0b1320" stroke="#243244" stroke-width="1.2"/>
+    <text x="82" y="33" fill="#38bdf8" font-family="Consolas, monospace" font-size="16" font-weight="800">v0.3.0-beta</text>
+    <text x="230" y="33" fill="#cbd5e1" font-family="Segoe UI, Inter, sans-serif" font-size="14" font-weight="600">Planned</text>
+    <rect x="380" y="16" width="240" height="22" rx="11" fill="#1e293b"/>
+    <rect x="380" y="16" width="96" height="22" rx="11" fill="url(#cy5)"/>
+    <text x="632" y="32" fill="#94a3b8" font-family="Consolas, monospace" font-size="14" font-weight="700">40%</text>
+    <text x="690" y="33" fill="#cbd5e1" font-family="Segoe UI, Inter, sans-serif" font-size="14">ARM64 (Neoverse/SBC) image parity, Vulkan/ROCm WGPU auto-tuning for Burn &amp; llama.cpp, ONNX Runtime</text>
+  </g>
+
+  <!-- Row 4: v0.4.0-rc1 -->
+  <g transform="translate(0, 758)">
+    <rect x="66" y="0" width="1468" height="54" rx="10" fill="#0b1320" stroke="#243244" stroke-width="1.2"/>
+    <text x="82" y="33" fill="#f59e0b" font-family="Consolas, monospace" font-size="16" font-weight="800">v0.4.0-rc1</text>
+    <text x="230" y="33" fill="#cbd5e1" font-family="Segoe UI, Inter, sans-serif" font-size="14" font-weight="600">Planned</text>
+    <rect x="380" y="16" width="240" height="22" rx="11" fill="#1e293b"/>
+    <rect x="380" y="16" width="60" height="22" rx="11" fill="url(#am5)"/>
+    <text x="632" y="32" fill="#94a3b8" font-family="Consolas, monospace" font-size="14" font-weight="700">25%</text>
+    <text x="690" y="33" fill="#cbd5e1" font-family="Segoe UI, Inter, sans-serif" font-size="14">UEFI Secure Boot signed Shim + UKI, LUKS2 TPM2-bound encrypted model storage, signed threat-feed sync</text>
+  </g>
+
+  <!-- Row 5: v0.5.0-rc2 -->
+  <g transform="translate(0, 822)">
+    <rect x="66" y="0" width="1468" height="54" rx="10" fill="#0b1320" stroke="#243244" stroke-width="1.2"/>
+    <text x="82" y="33" fill="#f59e0b" font-family="Consolas, monospace" font-size="16" font-weight="800">v0.5.0-rc2</text>
+    <text x="230" y="33" fill="#cbd5e1" font-family="Segoe UI, Inter, sans-serif" font-size="14" font-weight="600">Planned</text>
+    <rect x="380" y="16" width="240" height="22" rx="11" fill="#1e293b"/>
+    <rect x="380" y="16" width="36" height="22" rx="11" fill="url(#am5)"/>
+    <text x="632" y="32" fill="#94a3b8" font-family="Consolas, monospace" font-size="14" font-weight="700">15%</text>
+    <text x="690" y="33" fill="#cbd5e1" font-family="Segoe UI, Inter, sans-serif" font-size="14">Zero-trust WireGuard multi-node cluster mesh, distributed PyTorch DDP &amp; Rust tensor ring, OpenTelemetry</text>
+  </g>
+
+  <!-- Row 6: v1.0.0 LTS -->
+  <g transform="translate(0, 886)">
+    <rect x="66" y="0" width="1468" height="54" rx="10" fill="#0b1320" stroke="#22c55e" stroke-width="1.4" stroke-dasharray="6 4"/>
+    <text x="82" y="33" fill="#22c55e" font-family="Consolas, monospace" font-size="16" font-weight="800">v1.0.0 LTS</text>
+    <text x="230" y="33" fill="#f8fafc" font-family="Segoe UI, Inter, sans-serif" font-size="14" font-weight="700">LTS Target</text>
+    <rect x="380" y="16" width="240" height="22" rx="11" fill="#1e293b"/>
+    <rect x="380" y="16" width="24" height="22" rx="11" fill="url(#em5)"/>
+    <text x="632" y="32" fill="#94a3b8" font-family="Consolas, monospace" font-size="14" font-weight="700">10%</text>
+    <text x="690" y="33" fill="#f8fafc" font-family="Segoe UI, Inter, sans-serif" font-size="14">3-Year Long-Term Support, Linux 7.x NOVA/Rust GPU parity, air-gapped studio ISO, CIS/SLSA L3 attestation</text>
+  </g>
+</svg>

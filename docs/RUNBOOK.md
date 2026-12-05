@@ -3,19 +3,24 @@ SPDX-FileCopyrightText: 2026 NeuroCore OS Contributors
 SPDX-License-Identifier: CC-BY-4.0
 -->
 
-# NeuroCore OS v0.1.0-alpha ("Spark") — Operator & Developer Runbook
+# NeuroCore — Operator, Build & Release Roadmap Runbook
 
-![How to Install & Use NeuroCore OS — User Journey](diagrams/03-user-onboarding-journey.svg)
+![How to Install & Use NeuroCore — User Journey](diagrams/03-user-onboarding-journey.svg)
+
+> **Image Explanation (`03-user-onboarding-journey.svg`):** Walks through the 5-stage user flow from left to right: **(1) Get Image** (download verified `.vdi`/`.iso`/`.qcow2` from GitHub Actions or build in WSL2), **(2) Choose Target** (persistent VirtualBox `.vdi` or live Rufus USB `.iso`), **(3) Hardened Boot** (GRUB2 -> Plymouth -> `neuro` first-login password rotation with active `nftables`/AppArmor), **(4) Verify & Build** (`neuro check --bench`, `neuro selftest`, `neuro new`, `neuro train`), and **(5) Secure Studio** (key-only SSH loopback tunnel to MLflow `:5000` & JupyterLab `:8888`).
 
 This step-by-step runbook covers everything you need to:
 
 1. **Clone, pull, branch, commit, push, and merge** code cleanly with Git & GitHub.
-2. **Download or build** bootable NeuroCore OS `.iso` (Live BIOS/UEFI) and `.vdi` (VirtualBox disk) images.
-3. **Install and run NeuroCore OS in VirtualBox 7.x** (including setting your custom `Icon.jpg` VM icon and first-boot login).
+2. **Download or build** bootable **NeuroCore** `.iso` (Live BIOS/UEFI) and `.vdi` (VirtualBox disk) images.
+3. **Install and run NeuroCore in VirtualBox 7.x** (including setting your custom `Icon.jpg` VM icon and first-boot login).
 4. **Create a bootable USB pen drive and boot on a real laptop** safely.
-5. **Verify OS security hardening, run `neuro defend` & AI/ML self-tests, and troubleshoot** common issues.
+5. **Verify security hardening, run `neuro defend` & AI/ML self-tests, and track the multi-version release roadmap**.
 
-> **Quick Link — VirtualBox Login & Custom Icon Guide:** For dedicated step-by-step VirtualBox icon replacement (`--iconfile branding/source/neurocore-vbox-icon.png`), invisible password entry, and first-login rotation instructions, see **[VIRTUALBOX_LOGIN_AND_ICON_RUNBOOK.md](VIRTUALBOX_LOGIN_AND_ICON_RUNBOOK.md)**.
+> **Companion Specialized Runbooks:**
+> - **AI/ML Coding, File Creation & Programming Languages:** **[AI_ML_DEVELOPER_RUNBOOK.md](AI_ML_DEVELOPER_RUNBOOK.md)**
+> - **VirtualBox Launch, Custom `Icon.jpg` VM Icon & `neurocore login:` Guide:** **[VIRTUALBOX_LOGIN_AND_ICON_RUNBOOK.md](VIRTUALBOX_LOGIN_AND_ICON_RUNBOOK.md)**
+> - **Full Revision Changelog (`v0.1.0-alpha.1` – `v0.1.0-alpha.4`):** **[../CHANGELOG.md](../CHANGELOG.md)**
 
 ---
 
@@ -23,7 +28,7 @@ This step-by-step runbook covers everything you need to:
 
 ### 1.1 One-Time Git Configuration (Windows / Linux / macOS)
 
-NeuroCore OS enforces **LF (`\n`) line endings** for all Linux scripts, patches, and configs (via `.gitattributes`) and requires **Developer Certificate of Origin (`Signed-off-by`)** on every commit.
+NeuroCore enforces **LF (`\n`) line endings** for all Linux scripts, patches, and configs (via `.gitattributes`) and requires **Developer Certificate of Origin (`Signed-off-by`)** on every commit.
 
 ```bash
 git config --global user.name "Your Name"
@@ -181,7 +186,7 @@ cp -v out/neurocore-0.1.0-alpha-* "/mnt/d/NeuroCore OS/out/"
 
 ---
 
-## 3. Running & Installing NeuroCore OS in VirtualBox 7.2
+## 3. Running & Installing NeuroCore in VirtualBox 7.x
 
 ### 3.1 Host Requirements
 
@@ -214,7 +219,7 @@ The `.vdi` image is a ready-to-boot GPT disk (EFI System Partition + ext4 root) 
      ```powershell
      & "C:\Program Files\Oracle\VirtualBox\VBoxManage.exe" modifymedium disk "D:\NeuroCore OS\out\neurocore-0.1.0-alpha-baremetal-foss-amd64.vdi" --resize 40960
      ```
-6. Click **Start** to boot NeuroCore OS.
+6. Click **Start** to boot **NeuroCore**.
 
 ### 3.3 Method B — Booting the Hybrid Live `.iso` in VirtualBox
 
@@ -224,7 +229,7 @@ Use this to test the read-only Live Workstation (changes stay in RAM and reset o
 2. Open **Settings -> Storage**.
 3. Click the **Empty** optical drive under the storage controller -> click the small blue disc icon on the right -> **Choose a disk file...** -> select `neurocore-0.1.0-alpha-baremetal-foss-amd64.iso`.
 4. Click **OK** -> **Start**.
-5. At the GRUB2 menu, press **Enter** on **`NeuroCore OS 0.1.0-alpha (Spark) — Live Workstation (Hardened)`**.
+5. At the GRUB2 menu, press **Enter** on **`NeuroCore 0.1.0-alpha — Live Workstation (Hardened)`**.
    - If your screen goes black or freezes during graphics init, reboot and select **`Safe CPU/VM Fallback (nomodeset)`**.
 
 ### 3.4 Automated VirtualBox VM Creation via PowerShell CLI
@@ -247,13 +252,13 @@ $Name = "NeuroCore-OS-Spark"
 
 ### 3.5 First Boot Login & Mandatory Password Change
 
-By design, NeuroCore OS ships hardened out of the box:
+By design, **NeuroCore** ships hardened out of the box:
 
 - `root` password login is **locked** (`passwd -l root`).
 - `ssh.service` is **disabled** by default.
 - `sudo` requires your user password (`NOPASSWD:ALL` is never enabled).
 - The default local console account **`neuro`** forces an immediate password change on first login (`chage -d 0 neuro`).
-- **Important:** Linux hides characters while typing passwords—**no `*` or dots appear** at `Password:`. Always log in as `neuro` first (accounts like `hemal` can be created right after login with `sudo adduser hemal`).
+- **Important:** Linux hides characters while typing passwords—**no `*` or dots appear** at `Password:`. Always log in as `neuro` first (accounts like `example` can be created right after login with `sudo adduser example`).
 
 1. Click inside the VM window, and at the `neurocore login:` prompt type:
    - **Username:** `neuro` *(press Enter)*
@@ -264,19 +269,19 @@ By design, NeuroCore OS ships hardened out of the box:
    - `Retype new password:` -> re-type that exact new password and press **Enter**
 3. *(Optional)* Create your own named sudo account once at `neuro@neurocore:~$`:
    ```bash
-   sudo adduser hemal
-   sudo usermod -aG sudo,video,render hemal
+   sudo adduser example
+   sudo usermod -aG sudo,video,render example
    ```
 
-### 3.6 Post-Boot Verification & AI/ML Quickstart Inside NeuroCore OS
+### 3.6 Post-Boot Verification & AI/ML Quickstart Inside NeuroCore
 
-Run these commands right after logging in:
+Run these commands right after logging in (for complete Python, Mojo, Rust, and `llama.cpp` tutorials + file creation steps, see **[AI_ML_DEVELOPER_RUNBOOK.md](AI_ML_DEVELOPER_RUNBOOK.md)**):
 
 ```bash
 # 1. Verify CPU x86-64-v3 SIMD (AVX2/FMA), GPUs, Vulkan/ROCm, sched_ext & run neuro-bench
 neuro check --bench
 
-# 2. Run the NeuroCore OS validation self-test suite
+# 2. Run the NeuroCore validation self-test suite
 neuro selftest
 
 # 3. Verify kernel hardening, firewall, AppArmor, and supervisor daemon
@@ -285,9 +290,10 @@ sudo nft list ruleset
 sudo aa-status
 systemctl status neurocore-daemon.service
 
-# 4. Scaffold your first project (choices: mojo-simd | rust-burn | rust-linfa-polars | python-pytorch)
-neuro new mojo-simd ~/workspace/demo-simd
-cd ~/workspace/demo-simd
+# 4. Scaffold your first project inside ~/workspace (choices: mojo-simd | rust-burn | rust-linfa-polars | python-pytorch)
+cd ~/workspace
+neuro new mojo-simd demo-simd
+cd demo-simd
 ```
 
 #### Hydrating Optional Python ML (`uv`) & Mojo 1.2 (`pixi`) Runtimes
@@ -311,7 +317,7 @@ pixi install
 
 ### 3.7 Opening MLflow (`:5000`) & JupyterLab (`:8888`) Safely from Windows
 
-Because NeuroCore OS isolates `neurocore-mlflow.service` and `neurocore-jupyter.service` strictly to loopback (`127.0.0.1` + systemd `IPAddressAllow=localhost`) and drops external inbound traffic in `nftables`, external hosts **cannot** connect directly to port `5000` or `8888`.
+Because **NeuroCore** isolates `neurocore-mlflow.service` and `neurocore-jupyter.service` strictly to loopback (`127.0.0.1` + systemd `IPAddressAllow=localhost`) and drops external inbound traffic in `nftables`, external hosts **cannot** connect directly to port `5000` or `8888`.
 
 The **most secure** way to open them in your Windows browser—without exposing MLflow or JupyterLab to your LAN—is an **encrypted SSH local port-forward tunnel** over VirtualBox NAT:
 
@@ -352,7 +358,7 @@ The **most secure** way to open them in your Windows browser—without exposing 
 
 ## 4. Bootable USB Pen Drive & Bare-Metal Laptop Guide
 
-NeuroCore OS v0.1.0-alpha ("Spark") ships as a **tri-mode hybrid BIOS/UEFI Live ISO**. Booting from USB runs completely in **RAM** and **does not modify your laptop's internal Windows/Linux drive** unless you explicitly write to it.
+**NeuroCore** (`v0.1.0-alpha`) ships as a **tri-mode hybrid BIOS/UEFI Live ISO**. Booting from USB runs completely in **RAM** and **does not modify your laptop's internal Windows/Linux drive** unless you explicitly write to it.
 
 ### 4.1 Flash the `.iso` to a USB Pen Drive (8 GB+ USB 3.x Recommended)
 
@@ -393,13 +399,13 @@ sync
    - **MSI**: `F11`
 3. Select your USB pen drive (prefer the **UEFI:** entry if available).
 4. At the dark-mode NeuroCore GRUB2 menu, select:
-   - **`NeuroCore OS 0.1.0-alpha (Spark) — Live Workstation (Hardened)`** *(normal boot)*
+   - **`NeuroCore 0.1.0-alpha — Live Workstation (Hardened)`** *(normal boot)*
    - **`Safe CPU/VM Fallback (nomodeset)`** *(if a laptop GPU shows a black screen)*
 5. Log in with `neuro` / `neurocore` and follow the prompt to set your session password.
 
 ### 4.3 Installing Persistently to a Dedicated Disk or Fast External USB-SSD
 
-v0.1.0-alpha ("Spark") does not yet ship an interactive graphical disk installer (Calamares/guided installer is planned for a subsequent release). To run persistently on bare metal without touching your Windows SSD, write the **`mkosi` `.raw` GPT disk image** (or convert `.vdi` -> `.raw` via `qemu-img convert -f vdi -O raw`) directly onto a **dedicated secondary SSD or external USB-SSD** from Linux:
+`v0.1.0-alpha` does not yet ship an interactive graphical disk installer (scheduled for **`v0.2.0-beta`** — see Section 6 below). To run persistently on bare metal without touching your Windows SSD, write the **`mkosi` `.raw` GPT disk image** (or convert `.vdi` -> `.raw` via `qemu-img convert -f vdi -O raw`) directly onto a **dedicated secondary SSD or external USB-SSD** from Linux:
 
 ```bash
 # 1. Verify the target disk is ONLY your dedicated secondary/external disk (e.g. /dev/sdb):
@@ -440,7 +446,7 @@ make security-audit
 
 ### 5.1b Autonomous AI Cyber-Defense, Malware/Email Scanning & Self-Training (`neuro defend`)
 
-NeuroCore OS includes a built-in, **OWASP-aligned**, strictly **defensive** threat detection and self-training shield ([rust/neuro-cli/src/defend.rs](../rust/neuro-cli/src/defend.rs) + [ml-stack/neuro_defender/self_train_defender.py](../ml-stack/neuro_defender/self_train_defender.py)):
+**NeuroCore** includes a built-in, **OWASP-aligned**, strictly **defensive** threat detection and self-training shield ([rust/neuro-cli/src/defend.rs](../rust/neuro-cli/src/defend.rs) + [ml-stack/neuro_defender/self_train_defender.py](../ml-stack/neuro_defender/self_train_defender.py)):
 
 - **Identifies Human vs. Automated AI/Bot Attacks**: Distinguishes `automated_ai_bot_probe` (non-human scanners, headless browsers, adversarial prompt-injection payloads), `brute_force_auth`, `command_injection_exploit`, `privilege_escalation`, `malware_dropper_virus`, `phishing_malware_email`, and `benign` events, outputting step-by-step **Survival Playbooks**.
 - **Scans Emails & Files Safely**: Inspects `.eml` files (`SPF`/`DKIM`/`DMARC` failures, `From`/`Reply-To` spoofing, `xn--` homograph domains, risky attachments) and scans files/directories (disguised ELF/PE binaries, double extensions, reverse-shell droppers, high-entropy packed executables, EICAR test signatures), isolating malware into `/var/lib/neurocore/quarantine/*.quarantine` (`chmod 0000`) with a forensic `.report.json`.
@@ -486,7 +492,7 @@ Every push and Pull Request on GitHub automatically runs:
 
 ### 5.2 Opt-In Quarantined Add-Ons (Proprietary / Source-Available)
 
-Core profiles never pre-bundle source-available or proprietary stacks. If you explicitly need **Modular MAX** or **NVIDIA proprietary CUDA**, inspect and opt in explicitly inside NeuroCore OS:
+Core profiles never pre-bundle source-available or proprietary stacks. If you explicitly need **Modular MAX** or **NVIDIA proprietary CUDA**, inspect and opt in explicitly inside **NeuroCore**:
 
 ```bash
 neuro addon list
@@ -506,3 +512,27 @@ neuro addon enable nvidia-cuda   # Shows license prompt before enabling propriet
 | `sudo` asks for password | `NOPASSWD:ALL` is intentionally removed for security | Enter the new personal password you set during first-login rotation. |
 | Typing password shows nothing / `Login incorrect` for custom name | Linux hides password echo; only `neuro` exists on first boot | Type `neuro` -> `neurocore` *(blindly)* -> rotate password; see **[VIRTUALBOX_LOGIN_AND_ICON_RUNBOOK.md](VIRTUALBOX_LOGIN_AND_ICON_RUNBOOK.md)**. |
 | VirtualBox shows red Debian `"64"` icon instead of `Icon.jpg` | Default `Debian_64` guest icon used until `--iconfile` is set | Run `VBoxManage modifyvm "NeuroCore-OS-Spark" --iconfile "D:\NeuroCore OS\branding\source\neurocore-vbox-icon.png"`. |
+
+---
+
+## 6. NeuroCore Version Updates & Multi-Release Roadmap (`v0.1.0` → `v1.0.0 LTS`)
+
+![NeuroCore Version Updates & Multi-Release Roadmap Chart](diagrams/05-version-roadmap-chart.svg)
+
+### 6.1 Image Explanation (`05-version-roadmap-chart.svg`)
+
+- **Top Section (4 Delivered `v0.1.0-alpha` Milestone Updates):** Visualizes the four completed updates already merged and verified on `main`:
+  1. **`v0.1.0-alpha.1`** — Core Debian 13.7 + Linux 6.18 LTS (`CONFIG_RUST=y`, `sched_ext`), Mojo 1.2, Rust 1.100, PyTorch 2.15 + MLflow 3.18, `llama.cpp`, and `iceoryx2`.
+  2. **`v0.1.0-alpha.2`** — Deterministic UEFI/BIOS GPT ESP `.vdi` boot, matched `vmlinuz`/`initrd` Live `.iso`, 5-surface dark artwork, and dual-firmware KVM boot CI gates.
+  3. **`v0.1.0-alpha.3`** — Autonomous `neuro defend` cyber-defense shield (`.eml` phishing scan, `chmod 0000` file quarantine, anti-poisoning local ML self-trainer, dynamic `nftables` blocklists, OWASP Top 10 + LLM Top 10 gate).
+  4. **`v0.1.0-alpha.4` (Current)** — Debian 13 interactive `login` + `apt` + `nano`/`less`, custom VirtualBox `Icon.jpg` VM icon, unified **NeuroCore** display branding, and complete multi-language AI/ML & file-creation runbooks (`90/90` security checks passing).
+- **Bottom Section (6-Stage Release Plan Through `v1.0.0 LTS`):** Displays engineering readiness bars and concrete deliverables for each upcoming NeuroCore release:
+
+| Version | Stage | Readiness | Key Planned Deliverables |
+| --- | --- | --- | --- |
+| **`v0.1.0-alpha`** (`alpha.1`–`alpha.4`) | **Released** | **100%** | Polyglot Python/Mojo/Rust/`llama.cpp` core, `iceoryx2` IPC, `neuro defend` v1, Live `.iso` + persistent `.vdi`/`.qcow2`, 90-check OWASP/KSPP gate. |
+| **`v0.2.0-beta`** | **Next Up** | **60%** | Guided bare-metal disk installer (TUI + Calamares GUI), optional pre-hydrated offline `uv` + `pixi` runtime bundle, verified dataset checksum registry. |
+| **`v0.3.0-beta`** | Planned | **40%** | `ARM64` (`aarch64` Neoverse/SBC) image parity, automated Vulkan/ROCm WGPU tuning for `Burn` & `llama.cpp`, integrated ONNX Runtime. |
+| **`v0.4.0-rc1`** | Planned | **25%** | Signed UEFI Secure Boot Shim + Unified Kernel Images (UKI), LUKS2 TPM2-bound encrypted model storage, signed `neuro defend` threat-feed sync. |
+| **`v0.5.0-rc2`** | Planned | **15%** | Zero-trust WireGuard multi-node training mesh, distributed PyTorch DDP & Rust tensor ring, OpenTelemetry GPU/scheduler metrics. |
+| **`v1.0.0 LTS`** | LTS Target | **10%** | 3-Year Long-Term Support, Linux 7.x Rust `NOVA` GPU driver parity, air-gapped enterprise studio ISO, CIS & SLSA Level 3 provenance. |

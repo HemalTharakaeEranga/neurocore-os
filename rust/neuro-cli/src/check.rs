@@ -100,7 +100,7 @@ pub fn run(isa_only: bool, run_bench: bool, as_json: bool) -> Result<()> {
     if as_json {
         println!("{}", serde_json::to_string_pretty(&report)?);
     } else {
-        println!("=== NeuroCore OS v0.1.0-alpha ('Spark') Hardware & Security Check ===");
+        println!("=== NeuroCore v0.1.0-alpha Hardware & Security Check ===");
         println!("Architecture        : {}", report.arch);
         println!(
             "x86-64-v3 / SIMD    : {} {}",

@@ -2,7 +2,7 @@
 SPDX-FileCopyrightText: 2026 NeuroCore OS Contributors
 SPDX-License-Identifier: CC-BY-4.0
 -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="How to Install and Use NeuroCore OS — User Journey">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="How to Install and Use NeuroCore — User Journey">
   <defs>
     <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
       <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#16202e" stroke-width="1"/>
@@ -29,7 +29,7 @@ SPDX-License-Identifier: CC-BY-4.0
   <rect width="1600" height="900" fill="url(#grid)" opacity="0.55"/>
 
   <!-- Header -->
-  <text x="800" y="76" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Inter, system-ui, -apple-system, sans-serif" font-size="36" font-weight="800" letter-spacing="1.2">HOW TO INSTALL &amp; USE NEUROCORE OS — USER JOURNEY</text>
+  <text x="800" y="76" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Inter, system-ui, -apple-system, sans-serif" font-size="36" font-weight="800" letter-spacing="1.2">HOW TO INSTALL &amp; USE NEUROCORE — USER JOURNEY</text>
   <rect x="255" y="94" width="1090" height="4" rx="2" fill="url(#emeraldGrad)" filter="url(#glow)"/>
 
   <!-- STEP 1: GET IMAGE -->
@@ -165,9 +165,9 @@ SPDX-License-Identifier: CC-BY-4.0
     <text x="32" y="260" fill="#22c55e" font-family="Consolas, monospace" font-size="13.5" font-weight="700">$ neuro selftest</text>
 
     <text x="32" y="294" fill="#64748b" font-family="Consolas, monospace" font-size="12"># Scaffold AI Project</text>
-    <text x="32" y="316" fill="#22c55e" font-family="Consolas, monospace" font-size="13.5" font-weight="700">$ neuro new mojo-simd</text>
-    <text x="32" y="336" fill="#38bdf8" font-family="Consolas, monospace" font-size="13">  ~/workspace/demo</text>
-    <text x="32" y="362" fill="#94a3b8" font-family="Consolas, monospace" font-size="12">$ neuro train model.py</text>
+    <text x="32" y="316" fill="#22c55e" font-family="Consolas, monospace" font-size="13" font-weight="700">$ cd ~/workspace</text>
+    <text x="32" y="338" fill="#38bdf8" font-family="Consolas, monospace" font-size="13">$ neuro new mojo-simd demo</text>
+    <text x="32" y="362" fill="#94a3b8" font-family="Consolas, monospace" font-size="12">$ neuro train train.py</text>
 
     <!-- Templates + Hydration -->
     <rect x="20" y="394" width="228" height="186" rx="12" fill="#0d1420" stroke="#243244" stroke-width="1.5"/>

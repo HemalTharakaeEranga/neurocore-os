@@ -3,19 +3,19 @@ SPDX-FileCopyrightText: 2026 NeuroCore OS Contributors
 SPDX-License-Identifier: CC-BY-4.0
 -->
 
-# NeuroCore OS — VirtualBox Launch, Login & Custom Icon Runbook
+# NeuroCore — VirtualBox Launch, Login & Custom Icon Runbook
 
 <p align="center">
-  <img src="../branding/source/neurocore-vbox-icon.png" alt="NeuroCore OS Custom VirtualBox Icon" width="128" />
+  <img src="../branding/source/neurocore-vbox-icon.png" alt="NeuroCore Custom VirtualBox Icon" width="128" />
 </p>
 
 This quick, step-by-step runbook explains:
 
 1. **How to replace VirtualBox's red Debian `"64"` swirl icon** with your custom NeuroCore `Icon.jpg` logo (`branding/source/neurocore-vbox-icon.png`).
-2. **How to log in at `neurocore login:`** (exact username, invisible password typing, mandatory first-login password change, and how to create your own `hemal` user).
+2. **How to log in at `neurocore login:`** (exact username, invisible password typing, mandatory first-login password change, and how to create your own `example` user).
 3. **Why earlier Debian 13 builds bounced back to `neurocore login:` without showing `Password:`** (and how it is permanently fixed).
 4. **Exact PowerShell commands** to launch or recreate `NeuroCore-OS-Spark` cleanly on Windows.
-5. **First commands to verify AI/ML & `neuro defend`** right after logging in.
+5. **First commands to verify AI/ML & `neuro defend`** right after logging in *(for full Python, Mojo, Rust, `llama.cpp`, and file-creation tutorials, open **[AI_ML_DEVELOPER_RUNBOOK.md](AI_ML_DEVELOPER_RUNBOOK.md)**)*.
 
 ---
 
@@ -54,7 +54,7 @@ if (-not (Test-Path $VBox)) { $VBox = "C:\Program Files\Oracle\VirtualBox\VBoxMa
 When the VM finishes booting, you see:
 
 ```text
-  NeuroCore OS 0.1.0-alpha ("Spark") - Kernel ... on x86_64 (tty1)
+  NeuroCore 0.1.0-alpha - Kernel ... on x86_64 (tty1)
   Default user: neuro  |  MLflow: :5000  |  JupyterLab: :8888
 
 neurocore login:
@@ -63,7 +63,7 @@ neurocore login:
 ### Three Rules to Know Before Typing
 
 1. **Click inside the black VirtualBox window first** so the VM captures your keyboard (press **Right `Ctrl`** anytime to release the mouse cursor back to Windows).
-2. **Use `neuro` (lowercase) on first boot** — accounts such as `hemal` do not exist until you create them inside the OS, and `root` password login is locked for security.
+2. **Use `neuro` (lowercase) on first boot** — accounts such as `example` do not exist until you create them inside the system, and `root` password login is locked for security.
 3. **Linux hides passwords completely while you type** — when `Password:` appears, **no stars (`*`), no dots, and no cursor movement** are shown. Type the password carefully and press **Enter**.
 
 ### First-Time Login Walkthrough (Persistent `.vdi` or Fresh Live `.iso`)
@@ -82,7 +82,7 @@ Follow these exact keystrokes in order:
    ```
    and press **Enter**.
 
-3. Because NeuroCore OS enforces **mandatory first-login password rotation** (`chage -d 0 neuro`), Linux immediately prompts you **three times** to replace `neurocore` with your own password:
+3. Because **NeuroCore** enforces **mandatory first-login password rotation** (`chage -d 0 neuro`), Linux immediately prompts you **three times** to replace `neurocore` with your own password:
    - Prompt 1 — `You are required to change your password immediately (administrator enforced).` / `Current password:`
      - Type **`neurocore`** *(invisible)* and press **Enter**.
    - Prompt 2 — `New password:`
@@ -96,7 +96,7 @@ Follow these exact keystrokes in order:
    ```
    On a persistent `.vdi` disk, your new password is saved permanently—future logins only ask for `neuro` and your new password.
 
-### Optional: Create Your Own Personal Username (e.g. `hemal`)
+### Optional: Create Your Own Personal Username (e.g. `example`)
 
 Once logged in at `neuro@neurocore:~$`, run these two commands to create your own named administrator account:
 
@@ -105,7 +105,7 @@ sudo adduser example
 sudo usermod -aG sudo,video,render example
 ```
 
-Enter `neuro`'s password when `[sudo] password for neuro:` asks, then choose a password for `hemal`. From now on, you can type `example` directly at `neurocore login:`.
+Enter `neuro`'s password when `[sudo] password for neuro:` asks, then choose a password for `example`. From now on, you can type `example` directly at `neurocore login:`.
 
 ---
 
@@ -165,7 +165,7 @@ Once you see `neuro@neurocore:~$`, verify hardware, security, and the autonomous
 # 1. Check CPU AVX2/FMA, open GPU drivers, kernel sched_ext, and run benchmarks
 neuro check --bench
 
-# 2. Run built-in NeuroCore OS self-tests
+# 2. Run built-in NeuroCore self-tests
 neuro selftest
 
 # 3. Verify kernel hardening, default-deny nftables firewall, and AppArmor

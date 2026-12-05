@@ -30,8 +30,8 @@ if command -v systemctl >/dev/null 2>&1 && systemctl is-active --quiet nftables.
     FW_STATE="active (default-deny inbound)"
 fi
 
-printf '\n%b%b  NEUROCORE OS 0.1.0-alpha ("Spark")%b\n' "${GREEN}" "${BOLD}" "${RESET}"
-printf '%b  Hardened Free & Open-Source AI/ML Operating System%b\n\n' "${DIM}" "${RESET}"
+printf '\n%b%b  NEUROCORE 0.1.0-alpha%b\n' "${GREEN}" "${BOLD}" "${RESET}"
+printf '%b  Hardened Free & Open-Source AI/ML Platform%b\n\n' "${DIM}" "${RESET}"
 printf '  Kernel     : %s\n' "${KERNEL}"
 printf '  sched_ext  : %s\n' "${SCHED}"
 printf '  Firewall   : %s\n' "${FW_STATE}"

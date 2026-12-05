@@ -1,12 +1,11 @@
-NAME="NeuroCore OS"
-VERSION="0.1.0-alpha (Spark)"
+NAME="NeuroCore"
+VERSION="0.1.0-alpha"
 ID=neurocore
 ID_LIKE=debian
 VERSION_ID="0.1.0"
-VERSION_CODENAME=spark
-PRETTY_NAME="NeuroCore OS 0.1.0-alpha (Spark)"
+PRETTY_NAME="NeuroCore 0.1.0-alpha"
 IMAGE_ID=neurocore-workstation
-IMAGE_VERSION="0.1.0-alpha.1"
+IMAGE_VERSION="0.1.0-alpha.4"
 RELEASE_TYPE=alpha
 LOGO=neurocore-logo
 ANSI_COLOR="0;38;2;34;197;94"

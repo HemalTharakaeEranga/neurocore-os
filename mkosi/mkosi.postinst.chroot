@@ -7,7 +7,7 @@
 # nftables firewall, AppArmor confinement, and deterministic reproducibility.
 set -euo pipefail
 
-echo "==> [mkosi.postinst] Configuring hardened NeuroCore OS v0.1.0-alpha ('Spark')"
+echo "==> [mkosi.postinst] Configuring hardened NeuroCore v0.1.0-alpha"
 
 # 1. Canonical FHS 3.0 /etc/os-release symlink
 if [[ -f /usr/lib/os-release ]]; then

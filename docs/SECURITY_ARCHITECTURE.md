@@ -3,9 +3,9 @@ SPDX-FileCopyrightText: 2026 NeuroCore OS Contributors
 SPDX-License-Identifier: CC-BY-4.0
 -->
 
-# NeuroCore OS Security Architecture, Audit Log & GitHub Actions Verification Workflow
+# NeuroCore Security Architecture, Audit Log & GitHub Actions Verification Workflow
 
-NeuroCore OS v0.1.0-alpha ("Spark") enforces **defense-in-depth** across the
+**NeuroCore v0.1.0-alpha** enforces **defense-in-depth** across the
 Linux 6.18 LTS kernel, host network/firewall, systemd ML services, user-space
 Rust/Mojo/Python code, reproducible ISO packaging, and GitHub Actions CI/CD.
 

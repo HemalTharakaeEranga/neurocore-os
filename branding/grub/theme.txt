@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 NeuroCore OS Contributors
 # SPDX-License-Identifier: MIT OR Apache-2.0
 #
-# NeuroCore OS v0.1.0-alpha ("Spark") GRUB2 Theme
+# NeuroCore v0.1.0-alpha GRUB2 Theme
 
 title-text: ""
 desktop-image: "background.png"
@@ -25,7 +25,7 @@ terminal-height: "100%"
     top = 31%
     width = 100%
     align = "center"
-    text = "NEUROCORE OS 0.1.0-alpha (Spark)"
+    text = "NEUROCORE 0.1.0-alpha"
     font = "DejaVu Sans Bold 20"
     color = "#22c55e"
 }

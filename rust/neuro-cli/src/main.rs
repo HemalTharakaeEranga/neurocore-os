@@ -15,7 +15,7 @@ use clap::{Parser, Subcommand};
 #[command(
     name = "neuro",
     version,
-    about = "NeuroCore OS v0.1.0-alpha ('Spark') developer & AI runtime CLI"
+    about = "NeuroCore v0.1.0-alpha — hardened AI/ML developer & runtime CLI"
 )]
 struct Cli {
     #[command(subcommand)]
@@ -62,7 +62,7 @@ enum Commands {
         #[command(subcommand)]
         action: addon::AddonCommand,
     },
-    /// Run the NeuroCore OS v0.1.0-alpha end-to-end validation self-test suite
+    /// Run the NeuroCore v0.1.0-alpha end-to-end validation self-test suite
     Selftest {
         /// Skip checks requiring systemd services (useful in chroot/container CI)
         #[arg(long)]

@@ -3,8 +3,8 @@
 #
 # Seeded into /home/neuro/workspace/README.txt from /etc/skel
 
-NeuroCore OS v0.1.0-alpha ("Spark") Developer Workspace
-=======================================================
+NeuroCore v0.1.0-alpha Developer Workspace
+==========================================
 
 Quick commands:
   neuro check --bench                   Inspect CPU SIMD, GPUs, sched_ext & run Rust ML smoke tests

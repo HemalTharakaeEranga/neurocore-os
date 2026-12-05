@@ -1,0 +1,169 @@
+<!--
+SPDX-FileCopyrightText: 2026 NeuroCore OS Contributors
+SPDX-License-Identifier: CC-BY-4.0
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-label="NeuroCore Programming Languages and AI/ML Comparison Chart">
+  <defs>
+    <pattern id="grid7" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#16202e" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="bg7" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b0f14"/>
+      <stop offset="100%" stop-color="#070b10"/>
+    </linearGradient>
+    <linearGradient id="em7" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#22c55e"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#bg7)"/>
+  <rect width="1600" height="1000" fill="url(#grid7)" opacity="0.55"/>
+
+  <!-- Header -->
+  <text x="800" y="62" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="34" font-weight="800" letter-spacing="1.1">NEUROCORE — PROGRAMMING LANGUAGES FOR AI &amp; ML CHART</text>
+  <text x="800" y="90" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="16" font-weight="600">Side-by-Side Stack Comparison, Commands &amp; Workload Benchmark Suitability Across All 4 Native Stacks</text>
+  <rect x="240" y="104" width="1120" height="4" rx="2" fill="url(#em7)"/>
+
+  <!-- TOP 4 LANGUAGE CARDS -->
+  <!-- 1. PYTHON -->
+  <g transform="translate(44, 128)">
+    <rect width="360" height="428" rx="16" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+    <rect x="20" y="18" width="320" height="42" rx="10" fill="#0c2438"/>
+    <text x="180" y="46" text-anchor="middle" fill="#38bdf8" font-family="Segoe UI, Inter, sans-serif" font-size="20" font-weight="800">1. PYTHON 3.12+ (uv)</text>
+    <text x="22" y="86" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700">FILES &amp; PACKAGE MANAGER</text>
+    <text x="22" y="108" fill="#f8fafc" font-family="Consolas, monospace" font-size="14">.py · .ipynb  |  uv + pyproject.toml</text>
+    <text x="22" y="142" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700">AI / ML LIBRARIES</text>
+    <text x="22" y="164" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="14">PyTorch 2.15 · Transformers · Polars</text>
+    <text x="22" y="186" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="14">scikit-learn · MLflow 3.18 · JupyterLab</text>
+    <text x="22" y="220" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700">CREATE &amp; RUN COMMANDS</text>
+    <rect x="18" y="232" width="324" height="94" rx="10" fill="#060a0f" stroke="#1e293b"/>
+    <text x="30" y="256" fill="#38bdf8" font-family="Consolas, monospace" font-size="12.5">$ cd ~/workspace</text>
+    <text x="30" y="278" fill="#22c55e" font-family="Consolas, monospace" font-size="12.5">$ neuro new python-pytorch exp1</text>
+    <text x="30" y="300" fill="#f8fafc" font-family="Consolas, monospace" font-size="12.5">$ neuro train exp1/train.py</text>
+    <text x="22" y="354" fill="#38bdf8" font-family="Segoe UI, sans-serif" font-size="13.5" font-weight="700">BEST FOR:</text>
+    <text x="22" y="376" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="13.5">Deep learning training, HuggingFace</text>
+    <text x="22" y="398" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="13.5">models, EDA notebooks &amp; MLflow runs.</text>
+  </g>
+
+  <!-- 2. MOJO -->
+  <g transform="translate(428, 128)">
+    <rect width="360" height="428" rx="16" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+    <rect x="20" y="18" width="320" height="42" rx="10" fill="#2b1d09"/>
+    <text x="180" y="46" text-anchor="middle" fill="#f59e0b" font-family="Segoe UI, Inter, sans-serif" font-size="20" font-weight="800">2. MOJO 1.2 (pixi)</text>
+    <text x="22" y="86" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700">FILES &amp; PACKAGE MANAGER</text>
+    <text x="22" y="108" fill="#f8fafc" font-family="Consolas, monospace" font-size="14">.mojo · .so   |  pixi + pixi.toml</text>
+    <text x="22" y="142" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700">AI / ML LIBRARIES</text>
+    <text x="22" y="164" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="14">Apache-2.0 SIMD stdlib · vectorize</text>
+    <text x="22" y="186" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="14">@export C-ABI · iceoryx2 FFI bridge</text>
+    <text x="22" y="220" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700">CREATE &amp; RUN COMMANDS</text>
+    <rect x="18" y="232" width="324" height="94" rx="10" fill="#060a0f" stroke="#1e293b"/>
+    <text x="30" y="256" fill="#f59e0b" font-family="Consolas, monospace" font-size="12.5">$ cd ~/workspace</text>
+    <text x="30" y="278" fill="#22c55e" font-family="Consolas, monospace" font-size="12.5">$ neuro new mojo-simd fastop</text>
+    <text x="30" y="300" fill="#f8fafc" font-family="Consolas, monospace" font-size="12.5">$ neuro train fastop/main.mojo</text>
+    <text x="22" y="354" fill="#f59e0b" font-family="Segoe UI, sans-serif" font-size="13.5" font-weight="700">BEST FOR:</text>
+    <text x="22" y="376" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="13.5">Custom AVX2/FMA tensor kernels, zero-</text>
+    <text x="22" y="398" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="13.5">GC math loops &amp; Python/Rust C-ABI ops.</text>
+  </g>
+
+  <!-- 3. RUST -->
+  <g transform="translate(812, 128)">
+    <rect width="360" height="428" rx="16" fill="#0f172a" stroke="#22c55e" stroke-width="2"/>
+    <rect x="20" y="18" width="320" height="42" rx="10" fill="#0f291e"/>
+    <text x="180" y="46" text-anchor="middle" fill="#22c55e" font-family="Segoe UI, Inter, sans-serif" font-size="20" font-weight="800">3. RUST 1.100 (cargo)</text>
+    <text x="22" y="86" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700">FILES &amp; PACKAGE MANAGER</text>
+    <text x="22" y="108" fill="#f8fafc" font-family="Consolas, monospace" font-size="14">.rs           |  cargo + Cargo.toml</text>
+    <text x="22" y="142" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700">AI / ML LIBRARIES</text>
+    <text x="22" y="164" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="14">Burn (DL) · Polars (DataFrames)</text>
+    <text x="22" y="186" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="14">Linfa (Classical ML) · Candle · iox2</text>
+    <text x="22" y="220" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700">CREATE &amp; RUN COMMANDS</text>
+    <rect x="18" y="232" width="324" height="94" rx="10" fill="#060a0f" stroke="#1e293b"/>
+    <text x="30" y="256" fill="#22c55e" font-family="Consolas, monospace" font-size="12.5">$ cd ~/workspace</text>
+    <text x="30" y="278" fill="#22c55e" font-family="Consolas, monospace" font-size="12.5">$ neuro new rust-burn mynet</text>
+    <text x="30" y="300" fill="#f8fafc" font-family="Consolas, monospace" font-size="12.5">$ neuro train mynet</text>
+    <text x="22" y="354" fill="#22c55e" font-family="Segoe UI, sans-serif" font-size="13.5" font-weight="700">BEST FOR:</text>
+    <text x="22" y="376" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="13.5">Memory-safe production inference, fast</text>
+    <text x="22" y="398" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="13.5">ETL pipelines &amp; standalone binaries.</text>
+  </g>
+
+  <!-- 4. C / C++ & LLAMA.CPP -->
+  <g transform="translate(1196, 128)">
+    <rect width="360" height="428" rx="16" fill="#0f172a" stroke="#14b8a6" stroke-width="2"/>
+    <rect x="20" y="18" width="320" height="42" rx="10" fill="#0b292a"/>
+    <text x="180" y="46" text-anchor="middle" fill="#2dd4bf" font-family="Segoe UI, Inter, sans-serif" font-size="20" font-weight="800">4. C++ / LLAMA.CPP</text>
+    <text x="22" y="86" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700">FILES &amp; RUNTIME</text>
+    <text x="22" y="108" fill="#f8fafc" font-family="Consolas, monospace" font-size="14">.gguf · .cpp  |  gcc/clang + systemd</text>
+    <text x="22" y="142" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700">AI / ML CAPABILITIES</text>
+    <text x="22" y="164" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="14">Quantized GGUF LLMs &amp; Embeddings</text>
+    <text x="22" y="186" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="14">AF_UNIX /run/neurocore/llama.sock</text>
+    <text x="22" y="220" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700">QUERY LOCAL LLM SOCKET</text>
+    <rect x="18" y="232" width="324" height="94" rx="10" fill="#060a0f" stroke="#1e293b"/>
+    <text x="30" y="256" fill="#2dd4bf" font-family="Consolas, monospace" font-size="12">$ curl --unix-socket \</text>
+    <text x="30" y="278" fill="#cbd5e1" font-family="Consolas, monospace" font-size="12">  /run/neurocore/llama.sock \</text>
+    <text x="30" y="300" fill="#f8fafc" font-family="Consolas, monospace" font-size="12">  http://localhost/health</text>
+    <text x="22" y="354" fill="#2dd4bf" font-family="Segoe UI, sans-serif" font-size="13.5" font-weight="700">BEST FOR:</text>
+    <text x="22" y="376" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="13.5">100% private offline LLM chat, RAG,</text>
+    <text x="22" y="398" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="13.5">code assistants &amp; Vulkan/CPU GGUF.</text>
+  </g>
+
+  <!-- BOTTOM: QUANTITATIVE WORKLOAD SUITABILITY CHART -->
+  <rect x="44" y="580" width="1512" height="390" rx="18" fill="#0f172a" stroke="#1e293b" stroke-width="2"/>
+  <text x="74" y="618" fill="#f8fafc" font-family="Segoe UI, Inter, sans-serif" font-size="20" font-weight="800">WORKLOAD SUITABILITY &amp; RELATIVE EFFICIENCY CHART (WHICH LANGUAGE TO PICK)</text>
+
+  <!-- Legend -->
+  <rect x="1030" y="598" width="16" height="16" rx="4" fill="#38bdf8"/>
+  <text x="1054" y="612" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700">Python (uv)</text>
+  <rect x="1150" y="598" width="16" height="16" rx="4" fill="#f59e0b"/>
+  <text x="1174" y="612" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700">Mojo 1.2</text>
+  <rect x="1260" y="598" width="16" height="16" rx="4" fill="#22c55e"/>
+  <text x="1284" y="612" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700">Rust 1.100</text>
+  <rect x="1380" y="598" width="16" height="16" rx="4" fill="#14b8a6"/>
+  <text x="1404" y="612" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700">llama.cpp</text>
+
+  <line x1="70" y1="634" x2="1530" y2="634" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Metric 1 -->
+  <g transform="translate(74, 652)">
+    <text x="0" y="22" fill="#e2e8f0" font-family="Segoe UI, sans-serif" font-size="15" font-weight="700">Rapid Research &amp; Model Ecosystem</text>
+    <rect x="330" y="4" width="520" height="24" rx="6" fill="#38bdf8"/>
+    <text x="860" y="21" fill="#38bdf8" font-family="Consolas, monospace" font-size="13" font-weight="700">Python 98% (PyTorch / HF / Jupyter)</text>
+    <rect x="1160" y="4" width="210" height="24" rx="6" fill="#22c55e"/>
+    <text x="1380" y="21" fill="#94a3b8" font-family="Consolas, monospace" font-size="12">Rust 75%</text>
+  </g>
+
+  <!-- Metric 2 -->
+  <g transform="translate(74, 712)">
+    <text x="0" y="22" fill="#e2e8f0" font-family="Segoe UI, sans-serif" font-size="15" font-weight="700">Raw CPU AVX2/FMA SIMD Kernels</text>
+    <rect x="330" y="4" width="510" height="24" rx="6" fill="#f59e0b"/>
+    <text x="850" y="21" fill="#f59e0b" font-family="Consolas, monospace" font-size="13" font-weight="700">Mojo 97% (Compile-time SIMD)</text>
+    <rect x="1160" y="4" width="250" height="24" rx="6" fill="#22c55e"/>
+    <text x="1420" y="21" fill="#22c55e" font-family="Consolas, monospace" font-size="12">Rust 95%</text>
+  </g>
+
+  <!-- Metric 3 -->
+  <g transform="translate(74, 772)">
+    <text x="0" y="22" fill="#e2e8f0" font-family="Segoe UI, sans-serif" font-size="15" font-weight="700">Memory Safety &amp; Production Deploy</text>
+    <rect x="330" y="4" width="525" height="24" rx="6" fill="#22c55e"/>
+    <text x="865" y="21" fill="#22c55e" font-family="Consolas, monospace" font-size="13" font-weight="700">Rust 99% (Zero-GC static binary)</text>
+    <rect x="1160" y="4" width="230" height="24" rx="6" fill="#f59e0b"/>
+    <text x="1400" y="21" fill="#94a3b8" font-family="Consolas, monospace" font-size="12">Mojo 88%</text>
+  </g>
+
+  <!-- Metric 4 -->
+  <g transform="translate(74, 832)">
+    <text x="0" y="22" fill="#e2e8f0" font-family="Segoe UI, sans-serif" font-size="15" font-weight="700">High-Speed Tabular CSV / Parquet ETL</text>
+    <rect x="330" y="4" width="505" height="24" rx="6" fill="#22c55e"/>
+    <text x="845" y="21" fill="#22c55e" font-family="Consolas, monospace" font-size="13" font-weight="700">Rust Polars+Linfa 96%</text>
+    <rect x="1160" y="4" width="240" height="24" rx="6" fill="#38bdf8"/>
+    <text x="1410" y="21" fill="#38bdf8" font-family="Consolas, monospace" font-size="12">Py-Polars 92%</text>
+  </g>
+
+  <!-- Metric 5 -->
+  <g transform="translate(74, 892)">
+    <text x="0" y="22" fill="#e2e8f0" font-family="Segoe UI, sans-serif" font-size="15" font-weight="700">Private Offline Quantized LLM (GGUF)</text>
+    <rect x="330" y="4" width="520" height="24" rx="6" fill="#14b8a6"/>
+    <text x="860" y="21" fill="#2dd4bf" font-family="Consolas, monospace" font-size="13" font-weight="700">llama.cpp 98% (4-bit/8-bit AF_UNIX)</text>
+    <rect x="1160" y="4" width="225" height="24" rx="6" fill="#22c55e"/>
+    <text x="1395" y="21" fill="#94a3b8" font-family="Consolas, monospace" font-size="12">Candle 86%</text>
+  </g>
+</svg>

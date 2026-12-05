@@ -9,7 +9,7 @@ SPDX-License-Identifier: CC-BY-4.0
 
 | Version | Status | Security Support |
 | --- | --- | --- |
-| `0.1.0-alpha` ("Spark") | Active development preview | Best-effort security updates and CVE triage |
+| `0.1.0-alpha` (`0.1.0-alpha.1` – `0.1.0-alpha.4`) | Active development preview | Best-effort security updates and CVE triage |
 
 ## Reporting a Vulnerability
 

@@ -20,7 +20,7 @@ export PROFILE
 all: branding rust-tools kernel image iso vdi qcow2 sbom
 
 help:
-	@echo "NeuroCore OS v$(VERSION) ('Spark') Build System"
+	@echo "NeuroCore v$(VERSION) Build System"
 	@echo ""
 	@echo "Profiles: PROFILE=baremetal-foss (default) | PROFILE=core-libre"
 	@echo "Kernel:   KERNEL_TRACK=lts (Linux 6.18 LTS, default) | KERNEL_TRACK=next (Linux 7.3+)"

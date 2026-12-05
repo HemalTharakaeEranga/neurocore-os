@@ -3,7 +3,7 @@ SPDX-FileCopyrightText: 2026 NeuroCore OS Contributors
 SPDX-License-Identifier: CC-BY-4.0
 -->
 
-# Building NeuroCore OS on Windows + WSL2 & GitHub Actions
+# Building NeuroCore on Windows + WSL2 & GitHub Actions
 
 Because Linux kernel compilation (`make LLVM=1`), `mkosi`, `mksquashfs`, and
 `grub-mkrescue` require a Linux kernel and POSIX filesystem semantics, Windows
