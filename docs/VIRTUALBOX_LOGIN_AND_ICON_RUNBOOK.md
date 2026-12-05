@@ -14,7 +14,7 @@ This quick, step-by-step runbook explains:
 1. **How to replace VirtualBox's red Debian `"64"` swirl icon** with your custom NeuroCore `Icon.jpg` logo (`branding/source/neurocore-vbox-icon.png`).
 2. **How to log in at `neurocore login:`** (exact username, invisible password typing, mandatory first-login password change, and how to create your own `example` user).
 3. **Why earlier Debian 13 builds bounced back to `neurocore login:` without showing `Password:`** (and how it is permanently fixed).
-4. **Exact PowerShell commands** to launch or recreate `NeuroCore-OS-Spark` cleanly on Windows.
+4. **Exact PowerShell commands** to rename, launch, or recreate `NeuroCore` cleanly on Windows.
 5. **First commands to verify AI/ML & `neuro defend`** right after logging in *(for full Python, Mojo, Rust, `llama.cpp`, and file-creation tutorials, open **[AI_ML_DEVELOPER_RUNBOOK.md](AI_ML_DEVELOPER_RUNBOOK.md)**)*.
 
 ---
@@ -37,10 +37,13 @@ A crisp `256x256` PNG generated directly from `Icon.jpg` is included in the repo
 $VBox = "D:\VR\VBoxManage.exe"
 if (-not (Test-Path $VBox)) { $VBox = "C:\Program Files\Oracle\VirtualBox\VBoxManage.exe" }
 
-& $VBox modifyvm "NeuroCore-OS-Spark" --iconfile "D:\NeuroCore OS\branding\source\neurocore-vbox-icon.png"
+# If an earlier VM is still named "NeuroCore-OS-Spark", rename it cleanly to "NeuroCore":
+# & $VBox modifyvm "NeuroCore-OS-Spark" --name "NeuroCore"
 
-# Verify that IconFile is registered on the VM:
-& $VBox showvminfo "NeuroCore-OS-Spark" --machinereadable | Select-String "IconFile"
+& $VBox modifyvm "NeuroCore" --iconfile "D:\NeuroCore OS\branding\source\neurocore-vbox-icon.png"
+
+# Verify VM name and Icon registration:
+& $VBox list vms
 ```
 
 3. **Close and reopen Oracle VM VirtualBox Manager**, then click **Start**. Both VirtualBox Manager and the running VM window/taskbar now display your custom NeuroCore penguin-and-gear icon instead of the red Debian swirl.
@@ -123,7 +126,7 @@ If you booted an older pre-fix `.vdi` or `.iso` and saw `neurocore login:` clear
 
 ## 4. Clean One-Command VirtualBox VM Setup (PowerShell)
 
-If you ever want to recreate `NeuroCore-OS-Spark` from scratch with the custom NeuroCore icon already attached:
+If you ever want to recreate `NeuroCore` from scratch with the custom NeuroCore icon already attached:
 
 ```powershell
 $VBox = "D:\VR\VBoxManage.exe"
@@ -132,7 +135,7 @@ if (-not (Test-Path $VBox)) { $VBox = "C:\Program Files\Oracle\VirtualBox\VBoxMa
 $Repo = "D:\NeuroCore OS"
 $Vdi  = "$Repo\out\neurocore-0.1.0-alpha-baremetal-foss-amd64.vdi"
 $Icon = "$Repo\branding\source\neurocore-vbox-icon.png"
-$Name = "NeuroCore-OS-Spark"
+$Name = "NeuroCore"
 
 # Create & register Debian 64-bit EFI VM with custom NeuroCore Icon.jpg artwork
 & $VBox createvm --name $Name --ostype Debian_64 --basefolder "$Repo\out\vbox-vm" --register
@@ -191,6 +194,6 @@ systemctl status neurocore-defender.timer
 | Typing at `Password:` shows no letters or `*` | Standard Linux terminal security (`echo` off during password entry) | Type `neurocore` blindly and press **Enter**. |
 | `Login incorrect` after typing `example` or `admin` | Only `neuro` exists out of the box (`root` is locked) | Type `neuro` at `neurocore login:`, log in once, then run `sudo adduser example`. |
 | Typing `neuro` jumps straight back to `neurocore login:` without `Password:` | Booting an older unpatched image built before `login` was added to Debian 13 config | Boot the updated `.vdi` in `D:\NeuroCore OS\out\neurocore-0.1.0-alpha-baremetal-foss-amd64.vdi` or download the latest green CI artifact from GitHub Actions. |
-| VirtualBox still shows the red Debian `"64"` icon | `--iconfile` was not applied yet or VirtualBox Manager was still open | Power off the VM, run `VBoxManage modifyvm "NeuroCore-OS-Spark" --iconfile "D:\NeuroCore OS\branding\source\neurocore-vbox-icon.png"`, and restart VirtualBox Manager. |
+| VirtualBox still shows the red Debian `"64"` icon or old VM name | `--name` / `--iconfile` was not applied yet or VirtualBox Manager was still open | Power off the VM, run `VBoxManage modifyvm "NeuroCore" --iconfile "D:\NeuroCore OS\branding\source\neurocore-vbox-icon.png"`, and restart VirtualBox Manager. |
 | Mouse cursor is stuck inside the VM window | VirtualBox captured mouse input | Press **Right `Ctrl`** (the Host Key) once to release the mouse back to Windows. |
-| `VBoxManage` error `VERR_NEM_VM_CREATE_FAILED` or out-of-memory | Too much RAM assigned while other Windows apps are open | Lower VM memory to `3072` or `4096` MB: `VBoxManage modifyvm "NeuroCore-OS-Spark" --memory 3072`. |
+| `VBoxManage` error `VERR_NEM_VM_CREATE_FAILED` or out-of-memory | Too much RAM assigned while other Windows apps are open | Lower VM memory to `3072` or `4096` MB: `VBoxManage modifyvm "NeuroCore" --memory 3072`. |

@@ -106,16 +106,16 @@ git pull --ff-only origin main
 git branch -d feat/my-improvement
 ```
 
-### 1.6 Sync a Secondary Branch (e.g. `v0.1.0-alpha-spark`) with `main`
+### 1.6 Sync a Secondary Release Branch (e.g. `release/v0.1.0`) with `main`
 
-If you maintain another tracking branch alongside `main`, keep it fast-forwarded so branches never diverge:
+If you maintain an optional release branch alongside `main`, keep it fast-forwarded so branches never diverge (note: delete temporary branches after merging so GitHub does not display a stale *"Compare & pull request"* banner):
 
 ```bash
 git checkout main
 git pull --ff-only origin main
-git checkout v0.1.0-alpha-spark
+git checkout release/v0.1.0
 git merge --ff-only main
-git push origin v0.1.0-alpha-spark
+git push origin release/v0.1.0
 git checkout main
 ```
 
@@ -201,7 +201,7 @@ The `.vdi` image is a ready-to-boot GPT disk (EFI System Partition + ext4 root) 
 
 1. Open **Oracle VirtualBox** and click **New**.
 2. **Name and Operating System**:
-   - **Name**: `NeuroCore-OS-Spark`
+   - **Name**: `NeuroCore`
    - **Type**: `Linux`
    - **Version**: `Debian (64-bit)`
 3. **Hardware**:
@@ -241,7 +241,7 @@ $VBox = "D:\VR\VBoxManage.exe"
 if (-not (Test-Path $VBox)) { $VBox = "C:\Program Files\Oracle\VirtualBox\VBoxManage.exe" }
 $Vdi  = "D:\NeuroCore OS\out\neurocore-0.1.0-alpha-baremetal-foss-amd64.vdi"
 $Icon = "D:\NeuroCore OS\branding\source\neurocore-vbox-icon.png"
-$Name = "NeuroCore-OS-Spark"
+$Name = "NeuroCore"
 
 & $VBox createvm --name $Name --ostype Debian_64 --register
 & $VBox modifyvm $Name --iconfile $Icon --cpus 4 --memory 4096 --vram 128 --graphicscontroller vmsvga --firmware efi --nic1 nat
@@ -326,7 +326,7 @@ The **most secure** way to open them in your Windows browser—without exposing 
      - Name: `ssh`, Protocol: `TCP`, Host IP: `127.0.0.1`, Host Port: `2222`, Guest IP: *(blank)*, Guest Port: `22`
    - Or via PowerShell:
      ```powershell
-     & "C:\Program Files\Oracle\VirtualBox\VBoxManage.exe" modifyvm "NeuroCore-OS-Spark" --natpf1 "ssh,tcp,127.0.0.1,2222,,22"
+     & "C:\Program Files\Oracle\VirtualBox\VBoxManage.exe" modifyvm "NeuroCore" --natpf1 "ssh,tcp,127.0.0.1,2222,,22"
      ```
 2. **Generate an Ed25519 SSH key on Windows** (skip if `~/.ssh/id_ed25519.pub` already exists):
    ```powershell
@@ -511,7 +511,7 @@ neuro addon enable nvidia-cuda   # Shows license prompt before enabling propriet
 | USB pen drive does not appear in laptop boot menu | Secure Boot enabled or InsydeH2O DD incompatibility | Disable **Secure Boot** in BIOS; if still unseen, re-flash in Rufus with **ISO Image mode (GPT / UEFI)**. |
 | `sudo` asks for password | `NOPASSWD:ALL` is intentionally removed for security | Enter the new personal password you set during first-login rotation. |
 | Typing password shows nothing / `Login incorrect` for custom name | Linux hides password echo; only `neuro` exists on first boot | Type `neuro` -> `neurocore` *(blindly)* -> rotate password; see **[VIRTUALBOX_LOGIN_AND_ICON_RUNBOOK.md](VIRTUALBOX_LOGIN_AND_ICON_RUNBOOK.md)**. |
-| VirtualBox shows red Debian `"64"` icon instead of `Icon.jpg` | Default `Debian_64` guest icon used until `--iconfile` is set | Run `VBoxManage modifyvm "NeuroCore-OS-Spark" --iconfile "D:\NeuroCore OS\branding\source\neurocore-vbox-icon.png"`. |
+| VirtualBox shows red Debian `"64"` icon or old VM name | Default `Debian_64` guest icon used until `--iconfile` & `--name` are set | Power off VM and run `VBoxManage modifyvm "<OldName>" --name "NeuroCore" --iconfile "D:\NeuroCore OS\branding\source\neurocore-vbox-icon.png"`. |
 
 ---
 

@@ -8,7 +8,7 @@ set -euo pipefail
 
 ISO_PATH=""
 VDI_PATH=""
-VM_NAME="NeuroCore-OS-Smoke-010"
+VM_NAME="NeuroCore-Smoke-010"
 FIRMWARE="efi"
 ENABLE_SSH="false"
 
