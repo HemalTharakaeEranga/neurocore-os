@@ -9,7 +9,7 @@ requires-python = ">=3.12,<3.14"
 license = { text = "MIT OR Apache-2.0" }
 
 dependencies = [
-    "torch==2.15.0",
+    "torch==2.16.0",
     "transformers>=4.55.0",
     "huggingface-hub>=0.35.0",
     "scikit-learn>=1.6.0",
